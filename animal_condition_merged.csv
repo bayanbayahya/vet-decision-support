@@ -1,0 +1,1022 @@
+AnimalName,symptoms1,symptoms2,symptoms3,symptoms4,symptoms5,Dangerous,Source
+Dog,Fever,Diarrhea,Vomiting,Weight loss,Dehydration,Yes,original
+Dog,Fever,Diarrhea,Coughing,Tiredness,Pains,Yes,original
+Dog,Fever,Diarrhea,Coughing,Vomiting,Anorexia,Yes,original
+Dog,Fever,Difficulty breathing,Coughing,Lethargy,Sneezing,Yes,original
+Dog,Fever,Diarrhea,Coughing,Lethargy,Blue Eye,Yes,original
+Dog,Fever,Respiratory distress,Seizuers,Hyperesthesia,Sudden death,Yes,original
+Dog,Ulcers,Diarrhea,Poor Appetite,Tarry Stool,Enlarged lymph nodes,Yes,original
+Dog,Facial Swelling,Bloody Drool,Foul Breath,Unable To Eat,Lossened Teeth,Yes,original
+Dog,Fever,Difficulty breathing,Thrist and urination,Weight loss,Enlarged lymph nodes or Swelling,Yes,original
+Dog,Swelling on leg,Painfull,Nasal Discharge,Broken Bones,Nasal Discharge,Yes,original
+Dog,Short term lethargy,Loss of  appetite,Weekness in the back legs,Rapid Heart Rate,Week pulse,Yes,original
+Dog,Swollen lymph nodes,Difficulty walking,Back Pain,Lethargy,Vaginal Discharge,Yes,original
+Dog,Fever,Diarrhea,Abdominal pain,Stiffness,Severe weekness and depression,Yes,original
+Dog,Fever,Loss of  appetite,Reduce Energy,Lameness,Swelling of joints,Yes,original
+Dog,Fever,Chronic eye inflamation,Poor Appetite,Lethargy,Neurologic abnormalities,Yes,original
+Dog,Fever,Swelling of face or leg,Poor Appetite,Depression,Pains,Yes,original
+Dog,Diarrhea with muscus,Tensemus,Watery Stool,Flatulence,Pains,Yes,original
+Dog,Strong cough,Runny nose,Sneezing,Lethargy,Loss of appettite,Yes,original
+Dog,Fever,Inflammed eye,Coughing,Depression,Limping,Yes,original
+Dog,Fever,Difficulty breathing,Coughing,Eye and Skin change,Unable to exercise,Yes,original
+Dog,Fever,Loss of  appetite,Coughing,Lethargy,Joint Pain,Yes,original
+Dog,Lesions in the nasal cavity,Lesions on nose,Nose Bleeds,Noisy Breathing,Lesions on nose,Yes,original
+Dog,Hair loss,Dandruff,Darkened skin,Crusting of the skin,Ulcerated skin,Yes,original
+Dog,Greenish-yellow nasal discharge,Lack of pigmentation,Sneezing,Lethargy,Pain on face,Yes,original
+Dog,Fever,Diarrhea,Poor Appetite,Weight loss,Vomitting,Yes,original
+Dog,Jaundice,Pneumonia ,Lession on the skin,pain ,Vomitting,Yes,original
+Dog,Poor coat apperence ,Diarrhea,Vomiting,Weight loss,Dehydration,Yes,original
+Dog,Watering,No appp,Vomiting,Lethargy,Dehydration,Yes,original
+Dog,Straining,Diarrhea,Vomiting,Weight loss,Blindness,Yes,original
+Dog,Upset stomach,Diarrhea,Vomiting,Muscle pain,Muscle stiffness,Yes,original
+Dog,Upset stomach,Diarrhea,Coughing,Weight loss,Anaemia,Yes,original
+Dog,Allergic Reaction,Poor appetite,Coughing,Weight loss,Distended chest,Yes,original
+Dog,Fever,Anoxeria,Weight loss,Lethargy,Pain,Yes,original
+Dog,Limping,Willnot run to jump,Swelling ,Week legs,Pain on leg,Yes,original
+cat,Fever,Eye ulcer,Congestion,Depression,Pink eye,Yes,original
+cat,Pnemonia,Loss of  appetite,Eye disharge,Lameness,Arthritis,Yes,original
+cat,Fever,Seizures,Hydrophobia,Jaw is dropped,Shyness or aggression,Yes,original
+cat,Bloody Urine,Diffculty breathing,Vomiting,Weight loss,Anorexia,Yes,original
+cat,Loss of eat,Difficulty in breathing,Swelling ,Lameness,Neurologic abnormalities,Yes,original
+cat,Dark or black face,Diarrhea,Vomiting,Blood in faces,Pain,Yes,original
+cat,Jaundice,Difficulty in breathing,Seizuers,Lethargy,Pale gums,Yes,original
+cat,Appetite varies,Diarrhea,Vomiting,Weight loss,Pain,Yes,original
+cat,Loss of eat,Fell unwell,Lethargy,Weight loss,Skin issue,Yes,original
+cat,Sickness,Loss of  appetite,Vomiting,Weight loss,Raised growth or bump,Yes,original
+cat,Nasal Bleeding,Diffulty chewing,Swelling ,Weight loss,Anorexia,Yes,original
+cat,Ulcers,Lesions ,Scabs,Lumps,"Bumps(black,grey or red)",Yes,original
+cat,Gasc,Loss of  appetite,Blood in stool,Stomach growling,Black stool,Yes,original
+cat,Shaking head,Scartching ear,Black on ear,Bad smell,Red and inflammation ear,Yes,original
+cat,Attacks,Loss of  appetite,Coughing,Weight loss,Periodic vommiting,Yes,original
+cat,Blood stool,Diarrhea,Coughing,Weight loss,Anemia,Yes,original
+cat,Nasal discharge,Nosebleeds,inflamed nostrils,Sneezing,Lound breathing,Yes,original
+cat,Polyuria,Loss of  appetite,Vomiting,Weight loss,Polydipsa,Yes,original
+cat,Exessive Urination,Change in gait,Vomiting,Weight loss,Inability to jump,Yes,original
+cat,Convulsion,Loss of consciousness,chewing,Twitching,Salivating,Yes,original
+cat,Wheezing,Rapid Breathing,Coughing,Swallowing,Effort to breath,Yes,original
+cat,Jaundice,Weekness,Lethargy,Weight loss,Anorexia,Yes,original
+cat,Lession on cat skin,Dandruff in cat coat,Red patches,Hair loss,Skin issue,Yes,original
+cat,Lethargy,Diarrhea,Vomiting,Discharge from eye,Anorexia,Yes,original
+cat,Skin irritation,Scartching,Lethargy,Hair loss,Excessive grooming,Yes,original
+cat,Floopy muscle,Speech delay,Intellectual disability,Walking problem,Eye movements,Yes,original
+cat,Sensitivity to bright light,Disharge from affected eye,Inflammation,Clouded cornea,Rubbing eye,Yes,original
+cat,Fever,Diarrhea,Vomiting,Cramps,Dehydration,Yes,original
+cat,Tenderness,Erythema,Swelling ,Scartch,Pain,Yes,original
+cat,Fever,Diarrhea,Vomiting,Salivation,Decrease appetite,Yes,original
+cat,Scaly patches of skin,Sore,Scabs,Scartch,Hair loss,Yes,original
+cat,Fatty stool,Diarrhea,Vomiting,Weight loss,Pain,Yes,original
+cat,Nausea,Loss of appetite,Vomiting,Firm,Distended stomach,Yes,original
+cat,Fever,Swelling  in the bite area,Lethargy,Limp,Pain,Yes,original
+cat,Fever,Loss of appetite,Eyeproblem,Liver disease,Nuerological,Yes,original
+cat,Fever,Mild sneezing,Coughing,Nasal,Ocular discharge,Yes,original
+Rabbit,Most often none,Sneezing,Nasal Discharge,Dyspnea,Pain,Yes,original
+Rabbit,Fever,Diarrhea,Vomiting,Blood from mouth,Shock,Yes,original
+Rabbit,Discomfort,Diarrhea,Dry or dull hair,Grinding teeth,Pain,Yes,original
+Rabbit,Loss of appetite,Swelling,Nasal Discharge,Blindness,Lethargy,Yes,original
+Rabbit,Rhinitis,Pneumonia ,abscessess,Torticollis,Septicemia,Yes,original
+Rabbit,Fever,Diarrhea,Enteritis,Weight loss,Stomach  cramps,Yes,original
+Rabbit,Immediate death,Difficulty in breathing,Blue colored lip,Bloody discharge,Neurologic abnormalities,Yes,original
+Rabbit,Fever,Pox lession on skin,Skin reashes,Nasal discharge,Mortality varies,Yes,original
+Rabbit,Red on affected area,Horny growth,Wart-like growth,Red skin,Lesions on ear,Yes,original
+Rabbit,Fever,Chills,Skin ulcer,Exhaustion,Swollen and painfull,Yes,original
+Rabbit,Watering Diarrhea,Depression,Emaciation,Ruffled Coat,Lethargy,Yes,original
+cow,loss in weight,emaciation,loss of appetite,Weakness,diarrhoea,Yes,original
+chicken,loss of appetite,diarrhea,swollen purple wattle,Swollen comb,Lameness,Yes,original
+chicken,loss of appetite,diarrhea,ruffled feathers,Weight loss,Inability to absorb nutrients,Yes,original
+chicken,egg production decreases,stunted growth,Blindness,Distinctive bumps,Facial swelling,Yes,original
+chicken,loss of appetite,thirst,ruffled feathers,Closed eyes,Diarrhea,Yes,original
+cow,Fever,weakened legs,los of the ability to walk,Mammary glads,Fluif filled blisters,Yes,original
+cow,Fever,weakened legs,los of the ability to walk,Weight loss,Lameness,Yes,original
+cattle, abortion at the end of gestation,Fatigue,weak calves,Join pains,Swelling of internal organs,Yes,original
+mammal,swollen,red-colored ,hot udder,Milk getting out more watery,Milk getting out more thick,Yes,original
+Cattle,Fever,Distress,Trembling,Staggering,Convulsion,Yes,original
+Cattle,Fever,Animal become lame,Prostrat,Painfull Swalling,Lameness,Yes,original
+Cattle,Fever,Difficulty in breathing,Dribbling of saliva,Inability of Swalllon Feeding,Moist and painfull,Yes,original
+Cattle,Fluif Faeces on blood and muscle,Sudden Death,Blooody Fluid,Red Diarrhea,Faeces are streake with blood,Yes,original
+Cattle,Fever,Pneumonia ,Stand with head droping,Weight loss,Abnormal behaviour,Yes,original
+Cattle,Fever,Slightly Swollen,Lession on the skin,Milky Hard,Papules appear on teats anad udder,Yes,original
+Cattle,Fever,Dull,Hind quarted soil,Animal stop feed,Decrease in milk production,Yes,original
+Cattle,Severe,Diarrhea,Blood on faces,Appetite,Milk reduce,Yes,original
+Cattle,Fever,Depression,Relunctance to move,Salivation,Nasal Discharge,Yes,original
+Cattle,Normal appetite,Diarrhea,Swelling may occur under jaw,Weight loss,Drop in milk production,Yes,original
+Cattle,Swelling on leg,Heat,Hardness,Redness,Pain,Yes,original
+Cattle,Inability to stand ,Diarrhea,Bottle Jaw,Pot belly,Dry Hair coat,Yes,original
+Cattle,Excitability,Nervousness,loss of appetite,Hyper sensitivity,Weakness,Yes,original
+Cattle,Fever,Depression,Attack,Bite other animals,Pain,Yes,original
+Cattle,Fever,Difficulty in breathing,Coughing,Painfull,Eye become dull,Yes,original
+Cattle,Fever,Ulcer on gum,Red eye,Yellowish Discharge,Bloody Diarrhea,Yes,original
+Cattle,Fever,Diarrhea,Coughing,Consistency of milk,Pain,Yes,original
+Cattle,Animal gets uneasy,Difficulty in breathing,Difficult in respiration,Excessive production,Stamping And pedding of hind eye,Yes,original
+Horse,Fever,Chills,Severe colic,Weakness,Anorexia,Yes,original
+Horse,Fever,Body stiffness,Lethargy,Severe inflammation,Pain,Yes,original
+Horse,Sickness,Diarrhea,Weight loss,Nausea,Dehydration,Yes,original
+Horse,Sudden death,Trouble walking,Paralysis,Depression,Convulsion,Yes,original
+Horse,Fever,Abortion,Kidney failure,Inflammation of eye,Eye redness,Yes,original
+Horse,Small red bumps,Pneumonia ,Septic Arthritis,Skin infection,Pain,Yes,original
+Horse,Fever,Ataxia,Aggressiveness,Depression,Obscure Lameness,Yes,original
+Horse,Ring shaped Lesion,Round patches,Dry skin,Size of lesions vary,Pain,Yes,original
+Horse,Fever,Diarrhea,loss of appetite,Colic,Weakness,Yes,original
+Horse,Fever,Depression,loss of appetite,Stumbling,Ataxia,Yes,original
+Turtle,Bubbles in the mouth,Wheezing,loss of appetite,Lethargy,Nasal Discharge,Yes,original
+Turtle,Changes in outer layer skin,Swelling of eye,loss of appetite,Lethargy,Respiratory infection,Yes,original
+Turtle,Red Tinge,Slim over the shell,Bad smell,Easily damage shell,Flaking of the Scutes,Yes,original
+Turtle,Passing of undigested food,Diarrhea,Vomiting,Gas or bloating,Dehydration,Yes,original
+Hamster,Smell,Diarrhea,loss of appetite,Excess sleeping,Folded Ears,Yes,original
+Hamster,Loss of activity,Rough coat,loss of appetite,Weight loss,Eventually death,Yes,original
+Hamster,Fever,Diarrhea,Vomiting,Dehydration,Pain,Yes,original
+Hamster,Bald patches,Hair loss,Crusty,Flaky,Red lesion from bald patches,Yes,original
+Hamster,Poor condition,Enlarged lymph nodes,Diarrhea,Weight loss,Pain,Yes,original
+Hamster,Fever,Chills,Coughing,Progressive weakness,Joint Pain,Yes,original
+Hamster,Heavy infection,Diarrhea,Vitamin and minerals defiency,Weight loss,Pain,Yes,original
+Lion,Fever,Diarrhea,Muscle weakness,Muscle pain,Abdonormal discomfort,Yes,original
+Lion,Fever,Chills,Headache,Nausea,Pain,Yes,original
+Lion,Thicked skin,Hair tining,Hair loss,Scabbing,Itchiness,Yes,original
+Lion,Facial edema,Loss of earing,Vomiting,Head ache,Throat and Ear pain,Yes,original
+Lion,General malaise,Hepatic failure,Vomiting,Weight loss,Abdonormal pain,Yes,original
+Lion,Upset stomach,Loss of appetite,Nause,Weight loss,Abdonormal pain,Yes,original
+Lion,Fever,Muscle Loss,Skeleten pain,Weight loss,Wasting,Yes,original
+Lion,Oedema,Swelling of face or leg,Swelling of neck,Weight loss,Pain,Yes,original
+Lion,Poor growth,Short stature,Enlargement of bones,Lameness,Weigth bearing long bones,Yes,original
+Lion,Fever,Chills,Sweat,Head ache,Fatique,Yes,original
+Lion,Fever,Loss of appetite,Weakness,Weight loss,Vomitting,Yes,original
+Lion,Dullness,Lacrimation,Coughing,Diarrhea,Seizures,Yes,original
+Lion,Vomiting,Bloody diarrhea,Lethargy,Dehydration,Anorexia,Yes,original
+Lion,Fever,Uncharacteristic hiding,Depression,Dehydration,Stopped eat,Yes,original
+Lion,Fever,Poor coat condition,Infection of the skin,Weight loss,Fatique,Yes,original
+Lion,Weakness,Stiffness,Trembling,White mark on the muscle,Loss of vitamin E,Yes,original
+Fox,Partial Paralysis,Staggering as drunk,Self Mutilation,Acting aggressive,Acting unnaturally tame,Yes,original
+Fox,Fever,Tiredness,Headache,Skin rashes,Pain,Yes,original
+Fox,Thick Crusting,Itchiness,Hair loss,Watery eye,Pain,Yes,original
+Fox ,Constant pacing,Facial muscle twitching,abnormalalities,Blindness,Muscle pain,Yes,original
+Fox,Loss od appetite,Wheezing,Seizuers,Skin rashes,Fatique,Yes,original
+Fox,Indigestion,Abdminal pain,Constipation,Diarrhea,Nausea,Yes,original
+Fox,Blood in urine,Diarrhea,Vomiting,Lethargy,Bleeding in eye and skin,Yes,original
+Goat,Fever,Malaise,Weakness,Weight loss,Pain,Yes,original
+Goat,Fever,Diarrhea,Vomiting,Stomach cramps,Nausea,Yes,original
+Goat,Fever,Lack of coordination,Depression,Salivation,Facial paralysis,Yes,original
+Goat,Sores on lip,Infection,Sores on lower leg and teats,Lesion,Pain,Yes,original
+Goat,Abortion on late pregancy,Stillbirth,Retained Placenda,Endomeritis,Decrease appetite,Yes,original
+Goat,paresis,paralysis,Weakness,Stomach cramps,Diarrhea,Yes,original
+Goat,Fever,Diarrhea,Swelling,Weight loss,Pain,Yes,original
+Goat,Fever,Hemolytic anemia,Hemoglobinuria,pulmonary congestion,Jaundice,Yes,original
+Goat,Abortion ,Mummification,Stillbirth,Weak kids,Pain,Yes,original
+Goat,Runny nose,Difficulty in breathing,Coughing,Weakness,Loss of appettite,Yes,original
+Goat,Fever,Nasal discharge,Respiratory distress,Pox lesion,Pain,Yes,original
+Goat,Fever,Dark colored bloody,Incoordination,Difficulty in breathing,Terminal convulsion,Yes,original
+Goat,Fever,Dysentery,Swelling,Immediate death,Pain,Yes,original
+Goat,Fever,Respiratory distress,Mucous discharge,Reduce feed,Weight gain,Yes,original
+Goat,Decreased milk,Holding limbs off the ground,Weight loss,Lameness,Wool production,Yes,original
+Goat,Swelling of udder,change in milk,Swollen,Tender to touch,Pain,Yes,original
+Goat,Fever,Respiratory distress,Occular discharge,Mouth lesion,Nasal Discharge,Yes,original
+Goat,Fever,Wound lesion,Excess salivary,Difficult in walking,Pain,Yes,original
+Goat,Emaciation,Edema in lower jaw,Coughing,Shivering,Anemia,Yes,original
+Goat,Fever,Reduce growth,Kid moratality,Weakness,Dullness,Yes,original
+Goat,Fever,Reduce growth,Edema in lower jaw,Weight loss,Anemia,Yes,original
+Goat,Emaciation,Diarrhea,Kid moratality,Weakness,Anemia,Yes,original
+Goat,SkinAllergy,Reduce growth,Wound,Head ache,Dizziness,Yes,original
+Goat,Watering of eyes,Redness of white of the eye,Swelling of eyelid,Cornea become cloudy,Tear production,Yes,original
+Goat,Berberi,Wasting,Nervous,Weight loss,Anorexia,Yes,original
+Goat,Gastritis,morbidity,Bloody,Mortality,Anemia,Yes,original
+Deer,Fever,Severe headache,Vomiting,Coughing,Fatique,Yes,original
+Deer,Fever,Tiredness,Swollen kidney,Hematuria,Muscle aches,Yes,original
+Deer,Fever,Diarrhea,Decreased appetite,Vomiting,Bloody,Yes,original
+Deer,Gas,Diarrhea,Abdominal discomfort,Vomiting,Nausea,Yes,original
+Deer,Drooping ears,Lack of coordination,Drooling,Wasting,Listlessness,Yes,original
+Chicken,Edema,diarrhea,Nasal Discharge,Decresed egg production,Sneezing,Yes,original
+Chicken,Drooping wings,Depression,Nasal Discharge,Coughing,Greenish diarrhea,No,original
+Chicken,Weakness,Yellow or green dropping,Purplish combs,Wattles,Drop on egg production,No,original
+Chicken,Neck paralysis,Diarrhea,ruffled feathers,Labored breathing,Weakness,No,original
+Chicken,Facial Swelling,Lacrimation,Diarrhea,Anorexia,Nasal Discharge,No,original
+Chicken,loss of appetite,Depression,Paralyzed leg,Weight loss,Anemia,No,original
+Chicken,Dejection,Loss of appetite,Slow growth,Diarrhea,Lesion,No,original
+Chicken,Severe swellimg,Heavy Breathing,Diarrhea,Weight loss,Pain,No,original
+Chicken,Weakness,Diarrhea,High moratality,Dehydration,Anorexia,No,original
+Monkey,Fever,Hepatitis,Skin rashes,Weight loss,Pain,No,original
+Monkey,Sneezing,Epistaxis,Coughing,Difficulty in breathing,Nasal Discharge,No,original
+Monkey,Sneezing,Unilateral Nasal discharge,Gagging,Retching,Weight loss,Yes,original
+Monkey,Fever,Depression,Coughing,Weight loss,Anorexia,Yes,original
+Monkey,Shallow breathing,Halitosis,Coughing,Lethargy,Nasal Discharge,Yes,original
+Monkey,Dyspnea,Sneezing,Coughing,Difficulty in breathing,Infection,Yes,original
+Monkey,Dyspnea,Sneezing,Coughing,Difficulty in breathing,Pain,Yes,original
+Monkey,Fever,Rhinorrhea,Coughing,Sneezing,Dehydration,Yes,original
+Monkey,Fever,Rhinorrhea,Coughing,Facial edema,Dyspnea,Yes,original
+Monkey,Fever,Rhinorrhea,Coughing,Sneezing,Nasal Discharge,Yes,original
+Monkey,Mortality,Painfull,Coughing,Weight loss,Nasal Discharge,Yes,original
+Monkey,Skin rashes,Diarrhea,Death,Facial edema,Pain,Yes,original
+Monkey,Fever,Dyspnea,Coughing,Lethargy,Weightloss,Yes,original
+Monkey,Fever,Dyspnea,Coughing,weakness,Anorexia,Yes,original
+Monkey,Facial edema,Dyspnea,Conjuctivtis,Weakness,Pharyngitis,Yes,original
+Monkey,Fever,Pneumonia ,Congestion,Lethargy,Nasal Discharge,Yes,original
+Monkey,Fever,Death,Coughing,Weight loss,Nasal Discharge,Yes,original
+Monkey,Sneezing,Convulsion,Seizuers,Weight loss,Nasal Discharge,Yes,original
+Monkey,Fever,Death,Coughing,Dyspnea,Anorexia,Yes,original
+Monkey,Dyspnea,Difficulty in breathing,Coughing,Lethargy,Nasal Discharge,Yes,original
+Monkey,Air sacculitis,Halitosis,Coughing,Enteritis,Weight loss,Yes,original
+Monkey,Fever,Convulsion,Sudden death,Urine retention,Weight loss,Yes,original
+Monkey,Dyspnea,Neurologic sign,Coughing,Depression,Anorexia,Yes,original
+Monkey,Fever,Dyspnea,Coughing,Lethargy,Anorexia,Yes,original
+Monkey,Labored breathing,Dyspnea,Coughing,Depression,Anorexia,Yes,original
+Monkey,Blood from mouth,Diarrhea,Coughing,Lethargy,Weight loss,Yes,original
+Monkey,Hemopytsis,Diarrhea,Asymptomatic,Death,Epistaxis,Yes,original
+Monkey,Restlessness,Weakness,Blue straws,Death,Pain,Yes,original
+Birds,Stripped remiges,Less Feather growth,Ruffled feathers,Defienciency in vitamin,Diarrhea,Yes,original
+Birds,Apathy,Depression,Dilation of duodenum,Cloacal pasting,Congestion,Yes,original
+Birds,Lepatomegaly,Splenomegaly,Vomiting,Swollen,Shaking oh head,Yes,original
+Birds,Balance problem,Abdominal destention,Neck Paralysis,Weight loss,Pains,Yes,original
+Birds,Legness,Paresis,Coughing,Weight loss,Shortness of breath,Yes,original
+Birds,Fever,Sour Throat,Mortality,Muscle aches,Abnormalities,Yes,original
+Birds,Difficulty in feeding,Preening,Weakness,Beak overgrowth,Anemia,Yes,original
+Birds,Fever,Loss of appetite,Ear infection,Depression,Nasal Discharge,Yes,original
+Birds,Forthy eye,Torticollis,Weakness,Swelling,Emaciation,Yes,original
+Birds,Inappentence,Diarrhea,Tremors of the head,Dehydration,Weight loss,Yes,original
+Birds,Lack of walking,Lack of flying,Roughened,Dehydration,Pains,Yes,original
+Birds,Skin rashes,Small and yellow bumps,Swelling,Dry Scabs,Lameness,Yes,original
+Birds,Scabs On feet,Redness ,Trachea,Thickening of skin,Pains,Yes,original
+Birds,Enlarged Thymus,Obstructed Lungs,Lethargy,Skin rashes,Weight loss,Yes,original
+Birds,Fluffed Feather,Loss of appetite,Coughing,Vomiting,Snoring,Yes,original
+Birds,Fever,Difficultty in Breathing,Yellow Eye,Sneezing,Diphtherictic,Yes,original
+Birds,Heavy Breathing,Yellow in beak,Tail_Bobbing,Weakness,Sleeping Excessively,Yes,original
+Birds,Puffed_up Feather,Less Eat,Headache,Half-closed eye,Seizures,Yes,original
+Birds,Fever,Diarrhea,Swollen Abdomen,Vomiting,Difficulty in Breathing,Yes,original
+Birds,Tail Wagging,Straining,Lethargy,Weakness,Diarrhea,Yes,original
+Birds,Overweight,Loss of Appetite,Ruffled feathers,Depression,Diarrhea,Yes,original
+Birds,Dejection,Loss of Appetite,Stress,Coughing,Pains,Yes,original
+Birds,Skin infection,Secondary Infection,Coughing,Depression,Shaking oh head,Yes,original
+Birds,Discharge From eyes,Lethargy,Coughing,Sneezing,Fatique,Yes,original
+Birds,Fever,Chills,Retarded Growth,Chest Pain,Chest Pain,Yes,original
+Birds,Pale comb,Lame,Death,Swolling of joint,Eye closed,Yes,original
+Birds,Lethargy,Loss of appetite,Difficulty in Swallowing,Weakness,Vision Problem,Yes,original
+Birds,Emaciation,Difficulty in breathing,Vomiting,Weakness,Diarrhea,Yes,original
+Birds,Liquid Dropping,Exhaustion,Ataxia,Lethargy,Seizures,Yes,original
+Birds,Undigested in their feces,Loss of Appetite,Loss of pigment,Weakness,Bloody in feather,Yes,original
+Birds,Sharp Feather,Clubbed Feather,Eye disharge,Loss of powder down,Diarrhea,Yes,original
+Birds,Ruffled Appearance,Loss of Appetite,Vomiting,Green Dropping,Nasal Discharge,Yes,original
+Birds,Sinuses,Swollen Eyelids,Skin rashes,Sneezing,Misshapen Beak,Yes,original
+Birds,Feather Loss,Feather Plucking,Coughing,Itching,Nasal Discharge,Yes,original
+Birds,Watery Eyes,Eye closed,Weight loss,Sneezing,Nervous Issue,Yes,original
+Birds,Bony Lesion,Skin Rashes,Ataxia,Anorexia,Weakness,Yes,original
+Birds,Tremor of head and neck,Blindness,Kicking at the belly,Exercise in tolerance,Pains,Yes,original
+Sheep,Swollen Belly,Dullness,Discharge,Urination,Lying down,Yes,original
+Sheep,Fever,Dullness,Depression,Weight loss,Anorexia,Yes,original
+Sheep,Fever,Succumb,Spread of infection,Weight loss,Anorexia,Yes,original
+Sheep,Signs in rams,Signs in ewe,Underdeveloped muscles,Semen Examination,Reduce Lamp marking,Yes,original
+Sheep,Spines,Unusally thin,Weakness,Enlarged skulls,Weakness,Yes,original
+Sheep,Discharge ,Sudden Abortion,Hemoglobinuria,Death of lamb,Weight Loss,Yes,original
+Sheep,Fever,Hemolytic anemia,Sweats,congestion,Jaundice,Yes,original
+Sheep,Fever,Tiredness,loss of appetite,Muscle aches,Chest Pain,Yes,original
+Sheep,Excess salivation,Diarrhea,Depression,Nasal discharge,Weakness,Yes,original
+Sheep,Fever,Diarrhea,Incoordination,Abortion,Blood Poisioning ,Yes,original
+Sheep,Fever,Wasting,Dehydration,Deability,Weakness,Yes,original
+Sheep,Fever,Diarrhea,Muscle twiching,Lameness,Weight loss,Yes,original
+Sheep,Teeth griding,Apathy,Dehydration,Ruminal stasis,Watery faeces,,original
+Sheep,Fever,Depression,Lying down,Weak Pulse,Colic,Yes,original
+Sheep,Swelling,Lameness,Hyperaestesia,Hock joint,Weight loss,Yes,original
+Sheep,Head tilt,Circling,Muscles ache,Blindness,Seizures,Yes,original
+Sheep,Decreased growth of bone,Depression,Grunting,Lameness,Weight loss,Yes,original
+Sheep,Swollen left abdomen,Lying Down,Staggering,Urination,Extension of neck,Yes,original
+Sheep,Cessation of eructation,Difficulty in breathing,Depression,Anorexia,Colic,Yes,original
+Sheep,Fever,Excession Salivation,Abnormal conformation,Ulcerated muscle,Ulcerated ear,Yes,original
+Sheep,Barren ewes,Abortion,Poor conformation,Hairy Fleeces,Weight loss,Yes,original
+Sheep,Tremor ,Viability,Coughing,Anorexia,Weight Loss,Yes,original
+Sheep,Fever,Tachypea,Swelling of head and neck,Anorexia,Nasal Discharge,Yes,original
+Sheep,lllthrift,Skin Lesion,Lameness,Swelling on theBody,Weight loss,Yes,original
+Sheep,Swelling,Heat,Flank,Pain,Nasal Discharge,Yes,original
+Sheep,Fever,Loss of appetite,Lameness,Rump,Weight Loss,Yes,original
+Sheep,Fever,Swelling,loss of appetite,Anorexia,Weight Loss,Yes,original
+Sheep,Fever,Diarrhea,Bloody droping,Abdominal discomfort,Lethargy,Yes,original
+Sheep,Fever,Depression,Small intestines,Death,Flock Moratality,Yes,original
+Sheep,haemorrhage,Straw colored,Abdominal pain,Death,Carcass decomposes,Yes,original
+Sheep,Bloody Diarhhea,Depression,Dullness,Death,Weakness,Yes,original
+Sheep,Reluctant Move,Loss of Appetite,Lameness,Death,Weakness,Yes,original
+Sheep,Fever,Depression,loss of appetite,Loss of appetite,Pains,Yes,original
+Sheep,Fever,Difficulty in breathing,Lethargy,Death,Pains,Yes,original
+Sheep,Poor wool,Loss of Appetite,Lameness,Small size,Poor Body condition,Yes,original
+Sheep,Poor immune function,Achomotrica,Dehydration,Death,Pains,Yes,original
+Sheep,Abdominal pain,Diarrhea,Malpresentation,Shock,Anorexia,Yes,original
+Sheep,Fetopelvic dispropotion,Uteria inertia,Despression,Death,Pains,Yes,original
+Sheep,Watery Diarrhea dispropotion,Sick,Corneal Ulceration,Loss of appetite,Death,Yes,original
+Sheep,Severe kerititis,Conjunctive,Discharge,Iris prolapse,Loss of eye,Yes,original
+Sheep,Swollen,Testical Pain,Itches,Bloody discharge,Tenderness,Yes,original
+Sheep,Fever,Diarrhea,Depression,Scratches,Weight Loss,Yes,original
+Sheep,Foul Smelling,Dullness,Dirty,Stained Wool,Tail shaking,Yes,original
+Sheep,Sheep often bites,Fleece become thin,Loss of wool,Death,Pains,Yes,original
+Sheep,Fever,Dullness,Dullness,Skin Rashes,Pains,Yes,original
+Sheep,Fever,Difficulty in breathing,Rub,Coughing,Sneezing,Yes,original
+Sheep,Restlessness,Kick,Lethargy,Nible at their wool,Scratching,Yes,original
+Sheep,Jaundice,Loss of appetite,Rough Hair coat,Coughing,Death,Yes,original
+Sheep,Fever,Reduce Reproductive potential,Agalactia,Loss of milk production,Sloughing of the tail,Yes,original
+Sheep,Pyrexia,Oral lesion,Swelling,Lameness,Death,Yes,original
+Sheep,Red skin,Loss of appetite,Moist,Lameness,Pains,Yes,original
+Sheep,Limping,Skin colour change,Flabby,Raw,Sensitive to touch,Yes,original
+Sheep,Groosly enlarged,Skin may thicken,Convulsion,Edematous,Pains,Yes,original
+Sheep,Hyperexcitability,Muscular Spasms,Gums,Death,Pains,Yes,original
+Sheep,Decreased eyelid,Very cold skin,Lethargy,Lip,Fever,Yes,original
+Sheep,Fever,Diarrhea,Muscus,Weight loss,Death,Yes,original
+Sheep,Foul Smelling,Diarrhea,Colic,Bloody discharge,Blood Clots,Yes,original
+Sheep,Inability to digest,Diarrhea,Dehydration,Weight loss,Anemia,Yes,original
+Sheep,Fever,Diarrhea,Pot belly,Death,Loss of appettite,Yes,original
+Sheep,Emaciation,Diarrhea,Coughing,Weight loss,Death,Yes,original
+Sheep,Respiratory distress,Diarrhea,Death,Reduce milk ,Weight loss,Yes,original
+Sheep,lllthrift,Bottle jaw,Strange behaviour,Aneamia,Jaundice,Yes,original
+Sheep,Fever,Lameness,Wasting,Blindness,Staggering,Yes,original
+Sheep,Fever,Diarrhea,Clearly unthrifty,Weight loss,Good appetite,Yes,original
+Sheep,Fever,Dullness,Relunctance to walk,Infected navels,Pains,Yes,original
+Sheep,Tenderness,Foot Hot,Facial Paralysis,Weight loss,Pains,Yes,original
+Sheep,Fever,Lack of coordination,Painfull to touch,Circling,Depression,Yes,original
+Sheep,Swollen,Warm,Constipation,Depression,Bloody,Yes,original
+Sheep,Fever,Loss of appetite,Stumbling,Restlessness,Pains,Yes,original
+Sheep,Unsteady Gait,Twitching,Blindness,Swelling on joints,Pains,Yes,original
+Sheep,Fever,Ulcer,Scabs,Discharge from eye,Pains,Yes,original
+Sheep,Smell of ammonia,Ulcer,Depression,Swelling,Pains,Yes,original
+Sheep,Fever,Lethargy,Blindness,Inappentence,Increased in breathing,Yes,original
+Sheep,Wandering,Circling,Blindness,Head Pressing,Recumbency,Yes,original
+Sheep,Tremors,Lying on the side,Difficulty in Swallowing,Death,Not eating,Yes,original
+Sheep,Fever,Difficulty in breathing,Coughing,Sneezing,Seizures,Yes,original
+Sheep,Swelling,Loss of appetite,Wool loss,Tears,Death,Yes,original
+Sheep,Wool is clumped,Feels stiff,Staggering,Skin Rashes,Pains,Yes,original
+Sheep,Swaying,Behaviour change,Tremor,Jerky limb movements,Pains,Yes,original
+Sheep,Cell Damage,Behaviour change,Weight loss,Pruritis,Death,Yes,original
+Sheep,Swelling,Discomfort,Difficulty in rising,Death,Pains,Yes,original
+Sheep,Swollen,Hot joints,Pustulses,Difficulty in Walk,Pains,Yes,original
+Sheep,Formation of vesicles,Nostrils,Abnormally long leg,Scabs on lip,Pains,Yes,original
+Sheep,Skeleten abnormalities,Facial defects,Hair loss,Flat ribs,Underdeveloped muscles,Yes,original
+Sheep,Wether restless,Kicking,Normal appetite,Attempt to urinate,Pains,Yes,original
+Sheep,Inability to stand ,Pains to Walk,Depression,Weakness,Stiffness,Yes,original
+Sheep,Fever,Succumb,Sluggish,Anorexia,Pains,Yes,original
+Sheep,Listless,Bottle jaw,Malpresentation,Death,Oxygen defiency,Yes,original
+Sheep,Fever,Swelling,Bloody,Death,Anemia,Yes,original
+Sheep,Thivk skin,Crusty,Scaly skin,Lesion,Pains,Yes,original
+Sheep,Fever,Abortion,Vomiting,Weight loss,Anorexia,Yes,original
+Sheep,Dizzines,Anemia,Vomiting,Head ache,Nausea,Yes,original
+Sheep,Fever,Wool loss,Swelling,Weight loss,Pains,Yes,original
+Sheep,Tear production,Anversion to light,Bluish white opacity,Blindness,Pains,Yes,original
+Sheep,Fever,Swelling,Lameness,Heat,Pains,Yes,original
+Sheep,Skin color change,Crusty,Scaly skin,Irritation,Blister,Yes,original
+Sheep,Radip onset,Stiff,Muscle Trembling,Weakness,Death,Yes,original
+Sheep,Head Shking,Discharge from ear,Scartching ear,Odor to Ear,Redness on ear,Yes,original
+Sheep,Discharge From eyes,Redness of eye,Blindness,Scartches,Pains,Yes,original
+Sheep,Fever,Loss of Appetite,Scartches,Death,Pains,Yes,original
+Sheep,Discomfort,Loss of Appetite,Bloody Diarrhea,Profuse,Pains,Yes,original
+Sheep,Swelling,Larynx,Swelling on jaw,Hoarseness,Neck Vein Swelling,Yes,original
+Sheep,Inflammation ,Discomfort,Kicking at the belly,Urine infection,Pains,Yes,original
+Sheep,Isolation from flock,Stealing ,Nesting behaviour,Pawing at bedding,Pains,Yes,original
+Sheep,Listless,Difficulty in walking,Grinding of teeth,Blindness,Ataxia,Yes,original
+Sheep,Bluish white opacity,Aversion to light,Tear produce,Blindness,weakness,Yes,original
+Sheep,Head tossing,Wool loss,Fast breathing,Bleeding wounds,Skin issue,Yes,original
+Pigs,Coughing ,panting,"facial swelling,",Production of mucus,Fatigue,Yes,original
+Fowl,cough,sneeze,droopy wings,twisted neck,droopy wings,Yes,original
+Duck,Shortness of breath.,Fatigue,chirping,loss of appetite,swollen abdomen,Yes,original
+Other Birds,Gasping,coughing ,mild weakness,droopy wings,twisted neck,Yes,original
+Pigs,Excessive blood loss,dizziness and fainting,Blurry vision,watery eyes,slow growth,Yes,original
+Fowl,Nosebleed ,Trauma,mild weakness,Nose picking,Dry air,Yes,original
+Duck,Bleeding from other parts of the body,confusion,Nasal discharge,loss of alertness, dizziness and fainting,Yes,original
+Other Birds,Bad breath,Pawing at the face or nose,cough ,Sneezing,Bleeding from the nose,Yes,original
+Fowl,extending its neck,gasping for air,gasping for breath,difficulty swallowing,gasping for breath,Yes,original
+Duck,difficulty swallowing,cough ,difficulty swallowing,gasping for air,extending its neck,Yes,original
+Other Birds,cough ,gasping for air,Weight loss,gasping for breath,extending its neck,Yes,original
+Pigs,weakness,decreased stool production,distended stomach,heavy breathing,restless movement,Yes,original
+Fowl,Eye redness,Frequent eye Infections,Crusty eye lashes and matting of eyelashes,foul smelling stools, increased passing gas,Yes,original
+Duck,Excessive eye watering,Eye redness,weakness,Mucus discharge from the eye,Frequent eye Infections,Yes,original
+Other Birds,Sudden death,loss of appetite, rapid heartbeats,fluffed feathers,lack of vocalizations,Yes,original
+Fowl,unable to urinate,Lightheadedness ,droopiness,rectal bleeding,swollen abdomen,Yes,original
+Duck,Extreme thirst,bloody discharge,Loss of appetite,inability to fly,loss of wariness,Yes,original
+Other Birds,Egg production stops,Broody behavior,loss of appetite,Weight loss,Constipation,Yes,original
+Fowl,nausea,vomiting,loss of appetite,experiencing changes in weight, pain and bloating,Yes,original
+Duck,burning ache or pain,vomiting,loss of appetite,experiencing changes in weight, pain and bloating,Yes,original
+Other Birds,Continuous loss of weight,Regurgitation of food,wheezing,Excessive food intake,Undigested seeds,Yes,original
+snake,loss of appetite,lathargy,abortion,gurgling sound,Depression,Yes,original
+horse,fever,mild colic,loss of tail tone,loss of appetite,depression,Yes,original
+horse,head tilt,lathargy,lathargy,urine dribbling,inability to rise,Yes,original
+horse,fever,loss of appetite,respiratory noise,Weight loss,depression,Yes,original
+horse,fever,nasal discharge,muscular stiffness,swollen lymph nodes,depression,Yes,original
+horse,sweating,muscular spasms,thirst,Weight loss,difficulty moving and eating,Yes,original
+duck,loss of appetite,high body temperaure,lack of appetite,diarrhea,sudden death,Yes,original
+donkey,sweating,dry or tacky gums,reduced appetite,lying down,dull ness,Yes,original
+donkey,outstretched neck,dull ness,inappetence,noisy breathing,coughing,Yes,original
+Donkey,weight loss,dull ness,inappetence,self-isolation,recumbency,Yes,original
+mules,weight loss,dull ness,muscles problem,self-isolation,recumbency,Yes,original
+Elephant,changed gait,dull ness,muscles problem,Pain,Pains,Yes,original
+Elephant,changed gait,dull ness,diffuse,difficulty diagnosis,Anemia,Yes,original
+Elephant,Difficulty in breathing,swelling problem,bleeding from wounds,frequent yawning,anorexia,Yes,original
+Elephant,undernutrition,drinking polluted water,listlessness,Staggering,anorexia,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Elk,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Wapiti,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Mule deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Black-tailed deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Sika deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+White-tailed deer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Reindeer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Moos,wasting,stumbling,Fever,drooling,drooping ears,Yes,original
+Tiger,feline infections,lymphosarcoma,difficulty breating,stomatitis,anaemia,Yes,original
+Deer,sudden death,high temperature,difficulty breating,Weight loss,trembling,Yes,original
+Cattle,sudden death,high temperature,difficulty breating,Aneamia,trembling,Yes,original
+Goats,sudden death,high temperature,difficulty breating,Staggering,trembling,Yes,original
+Sheep,sudden death,high temperature,rapid pulse and heart rates,Depression,trembling,Yes,original
+Buffaloes,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Sheep,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Goats,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Cattle,fever,loss of appetite,swollen teats,lameness in affected leg,depression,Yes,original
+Cattle,swelling,nasal discharge,drooling,tiredness,fever,Yes,original
+Sheep,eye discharges,nasal discharge,change their normal behaviour,high body temperature,lameness,Yes,original
+Dogs,stop eating,stop drinking,change their normal behaviour,Lameness,Pains,Yes,original
+Fox,stop eating,stop drinking,change their normal behaviour,Weight loss,Pains,Yes,original
+Wolves,stop eating,stop drinking,change their normal behaviour,Depression,Pains,Yes,original
+Hyaenas,stop eating,stop drinking,change their normal behaviour,diarrhea,Pains,Yes,original
+Duck,Fever,Diffulty Swallowing,Excessive drooling,Staggering,Seizures,Yes,original
+Duck,Fever,Diarrhea,Vomiting,Weight loss,Dehydration,Yes,original
+Duck,Fever,Diarrhea,Coughing,Tiredness,Pains,Yes,original
+Duck,Fever,Diarrhea,Coughing,Vomiting,Anorexia,Yes,original
+Duck,Fever,Difficulty breathing,Coughing,Lethargy,Sneezing,Yes,original
+Duck,Fever,Diarrhea,Coughing,Lethargy,Blue Eye,Yes,original
+Duck,Fever,Respiratory distress,Seizuers,Hyperesthesia,Sudden death,Yes,original
+Duck,Ulcers,Diarrhea,Poor Appetite,Tarry Stool,Enlarged lymph nodes,Yes,original
+Duck,Facial Swelling,Bloody Drool,Foul Breath,Unable To Eat,Lossened Teeth,Yes,original
+Duck,Fever,Difficulty breathing,Thrist and urination,Weight loss,Enlarged lymph nodes or Swelling,Yes,original
+Duck,Swelling on leg,Painfull,Nasal Discharge,Broken Bones,Nasal Discharge,Yes,original
+Duck,Short term lethargy,Loss of  appetite,Weekness in the back legs,Rapid Heart Rate,Week pulse,Yes,original
+Duck,Swollen lymph nodes,Difficulty walking,Back Pain,Lethargy,Vaginal Discharge,Yes,original
+Duck,Fever,Diarrhea,Abdominal pain,Stiffness,Severe weekness and depression,Yes,original
+Duck,Fever,Loss of  appetite,Reduce Energy,Lameness,Swelling of joints,Yes,original
+Duck,Fever,Chronic eye inflamation,Poor Appetite,Lethargy,Neurologic abnormalities,Yes,original
+Duck,Fever,Swelling of face or leg,Poor Appetite,Depression,Pains,Yes,original
+Duck,Diarrhea with muscus,Tensemus,Watery Stool,Flatulence,Pains,Yes,original
+Duck,Strong cough,Runny nose,Sneezing,Lethargy,Loss of appettite,Yes,original
+Duck,Fever,Inflammed eye,Coughing,Depression,Limping,Yes,original
+Duck,Fever,Difficulty breathing,Coughing,Eye and Skin change,Unable to exercise,Yes,original
+Duck,Fever,Loss of  appetite,Coughing,Lethargy,Joint Pain,Yes,original
+Duck,Lesions in the nasal cavity,Lesions on nose,Nose Bleeds,Noisy Breathing,Lesions on nose,Yes,original
+Duck,Hair loss,Dandruff,Darkened skin,Crusting of the skin,Ulcerated skin,Yes,original
+Duck,Greenish-yellow nasal discharge,Lack of pigmentation,Sneezing,Lethargy,Pain on face,Yes,original
+Duck,Fever,Diarrhea,Poor Appetite,Weight loss,Vomitting,Yes,original
+Duck,Jaundice,Pneumonia ,Lession on the skin,pain ,Vomitting,Yes,original
+Duck,Poor coat apperence ,Diarrhea,Vomiting,Weight loss,Dehydration,Yes,original
+Duck,Watering,No appp,Vomiting,Lethargy,Dehydration,Yes,original
+Duck,Straining,Diarrhea,Vomiting,Weight loss,Blindness,Yes,original
+Duck,Upset stomach,Diarrhea,Vomiting,Muscle pain,Muscle stiffness,Yes,original
+Duck,Upset stomach,Diarrhea,Coughing,Weight loss,Anaemia,Yes,original
+Duck,Allergic Reaction,Poor appetite,Coughing,Weight loss,Distended chest,Yes,original
+Duck,Fever,Anoxeria,Weight loss,Lethargy,Pain,Yes,original
+Duck,Limping,Willnot run to jump,Swelling ,Week legs,Pain on leg,Yes,original
+Duck,Fever,Eye ulcer,Congestion,Depression,Pink eye,Yes,original
+Duck,Pnemonia,Loss of  appetite,Eye disharge,Lameness,Arthritis,Yes,original
+Duck,Fever,Seizures,Hydrophobia,Jaw is dropped,Shyness or aggression,Yes,original
+Duck,Bloody Urine,Diffculty breathing,Vomiting,Weight loss,Anorexia,Yes,original
+Duck,Loss of eat,Difficulty in breathing,Swelling ,Lameness,Neurologic abnormalities,Yes,original
+Duck,Dark or black face,Diarrhea,Vomiting,Blood in faces,Pain,Yes,original
+Duck,Jaundice,Difficulty in breathing,Seizuers,Lethargy,Pale gums,Yes,original
+Duck,Appetite varies,Diarrhea,Vomiting,Weight loss,Pain,Yes,original
+Duck,Loss of eat,Fell unwell,Lethargy,Weight loss,Skin issue,Yes,original
+Duck,Sickness,Loss of  appetite,Vomiting,Weight loss,Raised growth or bump,Yes,original
+Duck,Nasal Bleeding,Diffulty chewing,Swelling ,Weight loss,Anorexia,Yes,original
+Duck,Ulcers,Lesions ,Scabs,Lumps,"Bumps(black,grey or red)",Yes,original
+Duck,Gasc,Loss of  appetite,Blood in stool,Stomach growling,Black stool,Yes,original
+Duck,Shaking head,Scartching ear,Black on ear,Bad smell,Red and inflammation ear,Yes,original
+Duck,Attacks,Loss of  appetite,Coughing,Weight loss,Periodic vommiting,Yes,original
+Elephant,Blood stool,Diarrhea,Coughing,Weight loss,Anemia,Yes,original
+Elephant,Nasal discharge,Nosebleeds,inflamed nostrils,Sneezing,Lound breathing,Yes,original
+Elephant,Polyuria,Loss of  appetite,Vomiting,Weight loss,Polydipsa,Yes,original
+Elephant,Exessive Urination,Change in gait,Vomiting,Weight loss,Inability to jump,Yes,original
+Elephant,Convulsion,Loss of consciousness,chewing,Twitching,Salivating,Yes,original
+Elephant,Wheezing,Rapid Breathing,Coughing,Swallowing,Effort to breath,Yes,original
+Elephant,Jaundice,Weekness,Lethargy,Weight loss,Anorexia,Yes,original
+Elephant,Lession on cat skin,Dandruff in cat coat,Red patches,Hair loss,Skin issue,Yes,original
+Elephant,Lethargy,Diarrhea,Vomiting,Discharge from eye,Anorexia,Yes,original
+Elephant,Skin irritation,Scartching,Lethargy,Hair loss,Excessive grooming,Yes,original
+Elephant,Floopy muscle,Speech delay,Intellectual disability,Walking problem,Eye movements,Yes,original
+Elephant,Sensitivity to bright light,Disharge from affected eye,Inflammation,Clouded cornea,Rubbing eye,Yes,original
+Elephant,Fever,Diarrhea,Vomiting,Cramps,Dehydration,Yes,original
+Elephant,Tenderness,Erythema,Swelling ,Scartch,Pain,Yes,original
+Elephant,Fever,Diarrhea,Vomiting,Salivation,Decrease appetite,Yes,original
+Elephant,Scaly patches of skin,Sore,Scabs,Scartch,Hair loss,Yes,original
+Elephant,Fatty stool,Diarrhea,Vomiting,Weight loss,Pain,Yes,original
+Elephant,Nausea,Loss of appetite,Vomiting,Firm,Distended stomach,Yes,original
+Elephant,Fever,Swelling  in the bite area,Lethargy,Limp,Pain,Yes,original
+Elephant,Fever,Loss of appetite,Eyeproblem,Liver disease,Nuerological,Yes,original
+Elephant,Fever,Mild sneezing,Coughing,Nasal,Ocular discharge,Yes,original
+Elephant,Most often none,Sneezing,Nasal Discharge,Dyspnea,Pain,Yes,original
+Elephant,Fever,Diarrhea,Vomiting,Blood from mouth,Shock,Yes,original
+Elephant,Discomfort,Diarrhea,Dry or dull hair,Grinding teeth,Pain,Yes,original
+Elephant,Loss of appetite,Swelling,Nasal Discharge,Blindness,Lethargy,Yes,original
+Elephant,Rhinitis,Pneumonia ,abscessess,Torticollis,Septicemia,Yes,original
+Elephant,Fever,Diarrhea,Enteritis,Weight loss,Stomach  cramps,Yes,original
+Elephant,Immediate death,Difficulty in breathing,Blue colored lip,Bloody discharge,Neurologic abnormalities,Yes,original
+Elephant,Fever,Pox lession on skin,Skin reashes,Nasal discharge,Mortality varies,Yes,original
+Elephant,Red on affected area,Horny growth,Wart-like growth,Red skin,Lesions on ear,Yes,original
+Elephant,Fever,Chills,Skin ulcer,Exhaustion,Swollen and painfull,Yes,original
+Elephant,Watering Diarrhea,Depression,Emaciation,Ruffled Coat,Lethargy,Yes,original
+Elephant,loss in weight,emaciation,loss of appetite,Weakness,diarrhoea,Yes,original
+Elephant,loss of appetite,diarrhea,swollen purple wattle,Swollen comb,Lameness,Yes,original
+Elephant,loss of appetite,diarrhea,ruffled feathers,Weight loss,Inability to absorb nutrients,Yes,original
+Elephant,egg production decreases,stunted growth,Blindness,Distinctive bumps,Facial swelling,Yes,original
+Elephant,loss of appetite,thirst,ruffled feathers,Closed eyes,Diarrhea,Yes,original
+Elephant,Fever,weakened legs,los of the ability to walk,Mammary glads,Fluif filled blisters,Yes,original
+Elephant,Fever,weakened legs,los of the ability to walk,Weight loss,Lameness,Yes,original
+Elephant, abortion at the end of gestation,Fatigue,weak calves,Join pains,Swelling of internal organs,Yes,original
+Elephant,swollen,red-colored ,hot udder,Milk getting out more watery,Milk getting out more thick,Yes,original
+Elephant,Fever,Distress,Trembling,Staggering,Convulsion,Yes,original
+Elephant,Fever,Animal become lame,Prostrat,Painfull Swalling,Lameness,Yes,original
+Elephant,Fever,Difficulty in breathing,Dribbling of saliva,Inability of Swalllon Feeding,Moist and painfull,Yes,original
+Elephant,Fluif Faeces on blood and muscle,Sudden Death,Blooody Fluid,Red Diarrhea,Faeces are streake with blood,Yes,original
+Elephant,Fever,Pneumonia ,Stand with head droping,Weight loss,Abnormal behaviour,Yes,original
+Elephant,Fever,Slightly Swollen,Lession on the skin,Milky Hard,Papules appear on teats anad udder,Yes,original
+Elephant,Fever,Dull,Hind quarted soil,Animal stop feed,Decrease in milk production,Yes,original
+Elephant,Severe,Diarrhea,Blood on faces,Appetite,Milk reduce,Yes,original
+Elephant,Fever,Depression,Relunctance to move,Salivation,Nasal Discharge,Yes,original
+Elephant,Normal appetite,Diarrhea,Swelling may occur under jaw,Weight loss,Drop in milk production,Yes,original
+Elephant,Swelling on leg,Heat,Hardness,Redness,Pain,Yes,original
+Elephant,Inability to stand ,Diarrhea,Bottle Jaw,Pot belly,Dry Hair coat,Yes,original
+Elephant,Excitability,Nervousness,loss of appetite,Hyper sensitivity,Weakness,Yes,original
+Elephant,Fever,Depression,Attack,Bite other animals,Pain,Yes,original
+Hamster,Fever,Difficulty in breathing,Coughing,Painfull,Eye become dull,Yes,original
+Hamster,Fever,Ulcer on gum,Red eye,Yellowish Discharge,Bloody Diarrhea,Yes,original
+Hamster,Fever,Diarrhea,Coughing,Consistency of milk,Pain,Yes,original
+Hamster,Animal gets uneasy,Difficulty in breathing,Difficult in respiration,Excessive production,Stamping And pedding of hind eye,Yes,original
+Hamster,Fever,Chills,Severe colic,Weakness,Anorexia,Yes,original
+Hamster,Fever,Body stiffness,Lethargy,Severe inflammation,Pain,Yes,original
+Hamster,Sickness,Diarrhea,Weight loss,Nausea,Dehydration,Yes,original
+Hamster,Sudden death,Trouble walking,Paralysis,Depression,Convulsion,Yes,original
+Hamster,Fever,Abortion,Kidney failure,Inflammation of eye,Eye redness,Yes,original
+Hamster,Small red bumps,Pneumonia ,Septic Arthritis,Skin infection,Pain,Yes,original
+Hamster,Fever,Ataxia,Aggressiveness,Depression,Obscure Lameness,Yes,original
+Fowl,Ring shaped Lesion,Round patches,Dry skin,Size of lesions vary,Pain,Yes,original
+Fowl,Fever,Diarrhea,loss of appetite,Colic,Weakness,Yes,original
+Fowl,Fever,Depression,loss of appetite,Stumbling,Ataxia,Yes,original
+Fowl,Bubbles in the mouth,Wheezing,loss of appetite,Lethargy,Nasal Discharge,Yes,original
+Fowl,Changes in outer layer skin,Swelling of eye,loss of appetite,Lethargy,Respiratory infection,Yes,original
+Fowl,Red Tinge,Slim over the shell,Bad smell,Easily damage shell,Flaking of the Scutes,Yes,original
+Fowl,Passing of undigested food,Diarrhea,Vomiting,Gas or bloating,Dehydration,Yes,original
+Fowl,Smell,Diarrhea,loss of appetite,Excess sleeping,Folded Ears,Yes,original
+Fowl,Loss of activity,Rough coat,loss of appetite,Weight loss,Eventually death,Yes,original
+Fowl,Fever,Diarrhea,Vomiting,Dehydration,Pain,Yes,original
+Fowl,Bald patches,Hair loss,Crusty,Flaky,Red lesion from bald patches,Yes,original
+Fowl,Poor condition,Enlarged lymph nodes,Diarrhea,Weight loss,Pain,Yes,original
+Fowl,Fever,Chills,Coughing,Progressive weakness,Joint Pain,Yes,original
+Fowl,Heavy infection,Diarrhea,Vitamin and minerals defiency,Weight loss,Pain,Yes,original
+Fowl,Fever,Diarrhea,Muscle weakness,Muscle pain,Abdonormal discomfort,Yes,original
+Fowl,Fever,Chills,Headache,Nausea,Pain,Yes,original
+Fowl,Thicked skin,Hair tining,Hair loss,Scabbing,Itchiness,Yes,original
+Fowl,Facial edema,Loss of earing,Vomiting,Head ache,Throat and Ear pain,Yes,original
+Fowl,General malaise,Hepatic failure,Vomiting,Weight loss,Abdonormal pain,Yes,original
+Fowl,Upset stomach,Loss of appetite,Nause,Weight loss,Abdonormal pain,Yes,original
+Fowl,Fever,Muscle Loss,Skeleten pain,Weight loss,Wasting,Yes,original
+Fowl,Oedema,Swelling of face or leg,Swelling of neck,Weight loss,Pain,Yes,original
+Fowl,Poor growth,Short stature,Enlargement of bones,Lameness,Weigth bearing long bones,Yes,original
+Fowl,Fever,Chills,Sweat,Head ache,Fatique,Yes,original
+Fowl,Fever,Loss of appetite,Weakness,Weight loss,Vomitting,Yes,original
+Fowl,Dullness,Lacrimation,Coughing,Diarrhea,Seizures,Yes,original
+Fowl,Vomiting,Bloody diarrhea,Lethargy,Dehydration,Anorexia,Yes,original
+Fowl,Fever,Uncharacteristic hiding,Depression,Dehydration,Stopped eat,Yes,original
+Fowl,Fever,Poor coat condition,Infection of the skin,Weight loss,Fatique,Yes,original
+Fowl,Weakness,Stiffness,Trembling,White mark on the muscle,Loss of vitamin E,Yes,original
+Fowl,Partial Paralysis,Staggering as drunk,Self Mutilation,Acting aggressive,Acting unnaturally tame,Yes,original
+Fowl,Fever,Tiredness,Headache,Skin rashes,Pain,Yes,original
+Fowl,Thick Crusting,Itchiness,Hair loss,Watery eye,Pain,Yes,original
+Fowl,Constant pacing,Facial muscle twitching,abnormalalities,Blindness,Muscle pain,Yes,original
+Fowl,Loss od appetite,Wheezing,Seizuers,Skin rashes,Fatique,Yes,original
+Fowl,Indigestion,Abdminal pain,Constipation,Diarrhea,Nausea,Yes,original
+Fowl,Blood in urine,Diarrhea,Vomiting,Lethargy,Bleeding in eye and skin,Yes,original
+Fowl,Fever,Malaise,Weakness,Weight loss,Pain,Yes,original
+Fowl,Fever,Diarrhea,Vomiting,Stomach cramps,Nausea,Yes,original
+Fowl,Fever,Lack of coordination,Depression,Salivation,Facial paralysis,Yes,original
+Fowl,Sores on lip,Infection,Sores on lower leg and teats,Lesion,Pain,Yes,original
+Fowl,Abortion on late pregancy,Stillbirth,Retained Placenda,Endomeritis,Decrease appetite,Yes,original
+Fowl,paresis,paralysis,Weakness,Stomach cramps,Diarrhea,Yes,original
+Fowl,Fever,Diarrhea,Swelling,Weight loss,Pain,Yes,original
+Fowl,Fever,Hemolytic anemia,Hemoglobinuria,pulmonary congestion,Jaundice,Yes,original
+Fowl,Abortion ,Mummification,Stillbirth,Weak kids,Pain,Yes,original
+Fowl,Runny nose,Difficulty in breathing,Coughing,Weakness,Loss of appettite,Yes,original
+Fowl,Fever,Nasal discharge,Respiratory distress,Pox lesion,Pain,Yes,original
+Fowl,Fever,Dark colored bloody,Incoordination,Difficulty in breathing,Terminal convulsion,Yes,original
+Fowl,Fever,Dysentery,Swelling,Immediate death,Pain,Yes,original
+Fowl,Fever,Respiratory distress,Mucous discharge,Reduce feed,Weight gain,Yes,original
+Fowl,Decreased milk,Holding limbs off the ground,Weight loss,Lameness,Wool production,Yes,original
+Fowl,Swelling of udder,change in milk,Swollen,Tender to touch,Pain,Yes,original
+Fowl,Fever,Respiratory distress,Occular discharge,Mouth lesion,Nasal Discharge,Yes,original
+Fowl,Fever,Wound lesion,Excess salivary,Difficult in walking,Pain,Yes,original
+Fowl,Emaciation,Edema in lower jaw,Coughing,Shivering,Anemia,Yes,original
+Buffaloes,Fever,Reduce growth,Kid moratality,Weakness,Dullness,Yes,original
+Buffaloes,Fever,Reduce growth,Edema in lower jaw,Weight loss,Anemia,Yes,original
+Buffaloes,Emaciation,Diarrhea,Kid moratality,Weakness,Anemia,Yes,original
+Buffaloes,SkinAllergy,Reduce growth,Wound,Head ache,Dizziness,Yes,original
+Buffaloes,Watering of eyes,Redness of white of the eye,Swelling of eyelid,Cornea become cloudy,Tear production,Yes,original
+Buffaloes,Berberi,Wasting,Nervous,Weight loss,Anorexia,Yes,original
+Buffaloes,Gastritis,morbidity,Bloody,Mortality,Anemia,Yes,original
+Buffaloes,Fever,Severe headache,Vomiting,Coughing,Fatique,Yes,original
+Buffaloes,Fever,Tiredness,Swollen kidney,Hematuria,Muscle aches,Yes,original
+Buffaloes,Fever,Diarrhea,Decreased appetite,Vomiting,Bloody,Yes,original
+Buffaloes,Gas,Diarrhea,Abdominal discomfort,Vomiting,Nausea,Yes,original
+Buffaloes,Drooping ears,Lack of coordination,Drooling,Wasting,Listlessness,Yes,original
+Buffaloes,Edema,diarrhea,Nasal Discharge,Decresed egg production,Sneezing,Yes,original
+Buffaloes,Drooping wings,Depression,Nasal Discharge,Coughing,Greenish diarrhea,No,original
+Buffaloes,Weakness,Yellow or green dropping,Purplish combs,Wattles,Drop on egg production,No,original
+Buffaloes,Neck paralysis,Diarrhea,ruffled feathers,Labored breathing,Weakness,No,original
+Buffaloes,Facial Swelling,Lacrimation,Diarrhea,Anorexia,Nasal Discharge,No,original
+Buffaloes,loss of appetite,Depression,Paralyzed leg,Weight loss,Anemia,No,original
+Buffaloes,Dejection,Loss of appetite,Slow growth,Diarrhea,Lesion,No,original
+Buffaloes,Severe swellimg,Heavy Breathing,Diarrhea,Weight loss,Pain,No,original
+Buffaloes,Weakness,Diarrhea,High moratality,Dehydration,Anorexia,No,original
+Buffaloes,Fever,Hepatitis,Skin rashes,Weight loss,Pain,No,original
+Buffaloes,Sneezing,Epistaxis,Coughing,Difficulty in breathing,Nasal Discharge,No,original
+Buffaloes,Sneezing,Unilateral Nasal discharge,Gagging,Retching,Weight loss,Yes,original
+Buffaloes,Fever,Depression,Coughing,Weight loss,Anorexia,Yes,original
+Buffaloes,Shallow breathing,Halitosis,Coughing,Lethargy,Nasal Discharge,Yes,original
+Buffaloes,Dyspnea,Sneezing,Coughing,Difficulty in breathing,Infection,Yes,original
+Buffaloes,Dyspnea,Sneezing,Coughing,Difficulty in breathing,Pain,Yes,original
+Buffaloes,Fever,Rhinorrhea,Coughing,Sneezing,Dehydration,Yes,original
+Buffaloes,Fever,Rhinorrhea,Coughing,Facial edema,Dyspnea,Yes,original
+Buffaloes,Fever,Rhinorrhea,Coughing,Sneezing,Nasal Discharge,Yes,original
+Buffaloes,Mortality,Painfull,Coughing,Weight loss,Nasal Discharge,Yes,original
+Buffaloes,Skin rashes,Diarrhea,Death,Facial edema,Pain,Yes,original
+Buffaloes,Fever,Dyspnea,Coughing,Lethargy,Weightloss,Yes,original
+Buffaloes,Fever,Dyspnea,Coughing,weakness,Anorexia,Yes,original
+Buffaloes,Facial edema,Dyspnea,Conjuctivtis,Weakness,Pharyngitis,Yes,original
+Buffaloes,Fever,Pneumonia ,Congestion,Lethargy,Nasal Discharge,Yes,original
+Buffaloes,Fever,Death,Coughing,Weight loss,Nasal Discharge,Yes,original
+Buffaloes,Sneezing,Convulsion,Seizuers,Weight loss,Nasal Discharge,Yes,original
+Buffaloes,Fever,Death,Coughing,Dyspnea,Anorexia,Yes,original
+Buffaloes,Dyspnea,Difficulty in breathing,Coughing,Lethargy,Nasal Discharge,Yes,original
+Buffaloes,Air sacculitis,Halitosis,Coughing,Enteritis,Weight loss,Yes,original
+Buffaloes,Fever,Convulsion,Sudden death,Urine retention,Weight loss,Yes,original
+Buffaloes,Dyspnea,Neurologic sign,Coughing,Depression,Anorexia,Yes,original
+Buffaloes,Fever,Dyspnea,Coughing,Lethargy,Anorexia,Yes,original
+Buffaloes,Labored breathing,Dyspnea,Coughing,Depression,Anorexia,Yes,original
+Buffaloes,Blood from mouth,Diarrhea,Coughing,Lethargy,Weight loss,Yes,original
+Buffaloes,Hemopytsis,Diarrhea,Asymptomatic,Death,Epistaxis,Yes,original
+Buffaloes,Restlessness,Weakness,Blue straws,Death,Pain,Yes,original
+Buffaloes,Stripped remiges,Less Feather growth,Ruffled feathers,Defienciency in vitamin,Diarrhea,Yes,original
+Buffaloes,Apathy,Depression,Dilation of duodenum,Cloacal pasting,Congestion,Yes,original
+Buffaloes,Lepatomegaly,Splenomegaly,Vomiting,Swollen,Shaking oh head,Yes,original
+Buffaloes,Balance problem,Abdominal destention,Neck Paralysis,Weight loss,Pains,Yes,original
+Buffaloes,Legness,Paresis,Coughing,Weight loss,Shortness of breath,Yes,original
+Buffaloes,Fever,Sour Throat,Mortality,Muscle aches,Abnormalities,Yes,original
+Buffaloes,Difficulty in feeding,Preening,Weakness,Beak overgrowth,Anemia,Yes,original
+Buffaloes,Fever,Loss of appetite,Ear infection,Depression,Nasal Discharge,Yes,original
+Buffaloes,Forthy eye,Torticollis,Weakness,Swelling,Emaciation,Yes,original
+Buffaloes,Inappentence,Diarrhea,Tremors of the head,Dehydration,Weight loss,Yes,original
+Buffaloes,Lack of walking,Lack of flying,Roughened,Dehydration,Pains,Yes,original
+Buffaloes,Skin rashes,Small and yellow bumps,Swelling,Dry Scabs,Lameness,Yes,original
+Buffaloes,Scabs On feet,Redness ,Trachea,Thickening of skin,Pains,Yes,original
+Buffaloes,Enlarged Thymus,Obstructed Lungs,Lethargy,Skin rashes,Weight loss,Yes,original
+Buffaloes,Fluffed Feather,Loss of appetite,Coughing,Vomiting,Snoring,Yes,original
+Buffaloes,Fever,Difficultty in Breathing,Yellow Eye,Sneezing,Diphtherictic,Yes,original
+Buffaloes,Heavy Breathing,Yellow in beak,Tail_Bobbing,Weakness,Sleeping Excessively,Yes,original
+Buffaloes,Puffed_up Feather,Less Eat,Headache,Half-closed eye,Seizures,Yes,original
+Buffaloes,Fever,Diarrhea,Swollen Abdomen,Vomiting,Difficulty in Breathing,Yes,original
+Buffaloes,Tail Wagging,Straining,Lethargy,Weakness,Diarrhea,Yes,original
+Buffaloes,Overweight,Loss of Appetite,Ruffled feathers,Depression,Diarrhea,Yes,original
+Buffaloes,Dejection,Loss of Appetite,Stress,Coughing,Pains,Yes,original
+Buffaloes,Skin infection,Secondary Infection,Coughing,Depression,Shaking oh head,Yes,original
+Buffaloes,Discharge From eyes,Lethargy,Coughing,Sneezing,Fatique,Yes,original
+Buffaloes,Fever,Chills,Retarded Growth,Chest Pain,Chest Pain,Yes,original
+Buffaloes,Pale comb,Lame,Death,Swolling of joint,Eye closed,Yes,original
+Buffaloes,Lethargy,Loss of appetite,Difficulty in Swallowing,Weakness,Vision Problem,Yes,original
+Buffaloes,Emaciation,Difficulty in breathing,Vomiting,Weakness,Diarrhea,Yes,original
+Buffaloes,Liquid Dropping,Exhaustion,Ataxia,Lethargy,Seizures,Yes,original
+Buffaloes,Undigested in their feces,Loss of Appetite,Loss of pigment,Weakness,Bloody in feather,Yes,original
+Buffaloes,Sharp Feather,Clubbed Feather,Eye disharge,Loss of powder down,Diarrhea,Yes,original
+Buffaloes,Ruffled Appearance,Loss of Appetite,Vomiting,Green Dropping,Nasal Discharge,Yes,original
+Buffaloes,Sinuses,Swollen Eyelids,Skin rashes,Sneezing,Misshapen Beak,Yes,original
+Buffaloes,Feather Loss,Feather Plucking,Coughing,Itching,Nasal Discharge,Yes,original
+Buffaloes,Watery Eyes,Eye closed,Weight loss,Sneezing,Nervous Issue,Yes,original
+Buffaloes,Bony Lesion,Skin Rashes,Ataxia,Anorexia,Weakness,Yes,original
+Buffaloes,Tremor of head and neck,Blindness,Kicking at the belly,Exercise in tolerance,Pains,Yes,original
+Buffaloes,Swollen Belly,Dullness,Discharge,Urination,Lying down,Yes,original
+Buffaloes,Fever,Dullness,Depression,Weight loss,Anorexia,Yes,original
+Buffaloes,Fever,Succumb,Spread of infection,Weight loss,Anorexia,Yes,original
+Buffaloes,Signs in rams,Signs in ewe,Underdeveloped muscles,Semen Examination,Reduce Lamp marking,Yes,original
+Buffaloes,Spines,Unusally thin,Weakness,Enlarged skulls,Weakness,Yes,original
+Buffaloes,Discharge ,Sudden Abortion,Hemoglobinuria,Death of lamb,Weight Loss,Yes,original
+Buffaloes,Fever,Hemolytic anemia,Sweats,congestion,Jaundice,Yes,original
+Buffaloes,Fever,Tiredness,loss of appetite,Muscle aches,Chest Pain,Yes,original
+Buffaloes,Excess salivation,Diarrhea,Depression,Nasal discharge,Weakness,Yes,original
+Buffaloes,Fever,Diarrhea,Incoordination,Abortion,Blood Poisioning ,Yes,original
+Buffaloes,Fever,Wasting,Dehydration,Deability,Weakness,Yes,original
+Buffaloes,Fever,Diarrhea,Muscle twiching,Lameness,Weight loss,Yes,original
+Buffaloes,Teeth griding,Apathy,Dehydration,Ruminal stasis,Watery faeces,,original
+Buffaloes,Fever,Depression,Lying down,Weak Pulse,Colic,Yes,original
+Buffaloes,Swelling,Lameness,Hyperaestesia,Hock joint,Weight loss,Yes,original
+Buffaloes,Head tilt,Circling,Muscles ache,Blindness,Seizures,Yes,original
+Buffaloes,Decreased growth of bone,Depression,Grunting,Lameness,Weight loss,Yes,original
+Buffaloes,Swollen left abdomen,Lying Down,Staggering,Urination,Extension of neck,Yes,original
+Buffaloes,Cessation of eructation,Difficulty in breathing,Depression,Anorexia,Colic,Yes,original
+Buffaloes,Fever,Excession Salivation,Abnormal conformation,Ulcerated muscle,Ulcerated ear,Yes,original
+Buffaloes,Barren ewes,Abortion,Poor conformation,Hairy Fleeces,Weight loss,Yes,original
+Pig,Tremor ,Viability,Coughing,Anorexia,Weight Loss,Yes,original
+Pig,Fever,Tachypea,Swelling of head and neck,Anorexia,Nasal Discharge,Yes,original
+Pig,lllthrift,Skin Lesion,Lameness,Swelling on theBody,Weight loss,Yes,original
+Pig,Swelling,Heat,Flank,Pain,Nasal Discharge,Yes,original
+Pig,Fever,Loss of appetite,Lameness,Rump,Weight Loss,Yes,original
+Pig,Fever,Swelling,loss of appetite,Anorexia,Weight Loss,Yes,original
+Pig,Fever,Diarrhea,Bloody droping,Abdominal discomfort,Lethargy,Yes,original
+Pig,Fever,Depression,Small intestines,Death,Flock Moratality,Yes,original
+Pig,haemorrhage,Straw colored,Abdominal pain,Death,Carcass decomposes,Yes,original
+Pig,Bloody Diarhhea,Depression,Dullness,Death,Weakness,Yes,original
+Pig,Reluctant Move,Loss of Appetite,Lameness,Death,Weakness,Yes,original
+Pig,Fever,Depression,loss of appetite,Loss of appetite,Pains,Yes,original
+Pig,Fever,Difficulty in breathing,Lethargy,Death,Pains,Yes,original
+Pig,Poor wool,Loss of Appetite,Lameness,Small size,Poor Body condition,Yes,original
+Pig,Poor immune function,Achomotrica,Dehydration,Death,Pains,Yes,original
+Pig,Abdominal pain,Diarrhea,Malpresentation,Shock,Anorexia,Yes,original
+Pig,Fetopelvic dispropotion,Uteria inertia,Despression,Death,Pains,Yes,original
+Pig,Watery Diarrhea dispropotion,Sick,Corneal Ulceration,Loss of appetite,Death,Yes,original
+Pig,Severe kerititis,Conjunctive,Discharge,Iris prolapse,Loss of eye,Yes,original
+Pig,Swollen,Testical Pain,Itches,Bloody discharge,Tenderness,Yes,original
+Pig,Fever,Diarrhea,Depression,Scratches,Weight Loss,Yes,original
+Pig,Foul Smelling,Dullness,Dirty,Stained Wool,Tail shaking,Yes,original
+Pig,Sheep often bites,Fleece become thin,Loss of wool,Death,Pains,Yes,original
+Pig,Fever,Dullness,Dullness,Skin Rashes,Pains,Yes,original
+Pig,Fever,Difficulty in breathing,Rub,Coughing,Sneezing,Yes,original
+Pig,Restlessness,Kick,Lethargy,Nible at their wool,Scratching,Yes,original
+Pig,Jaundice,Loss of appetite,Rough Hair coat,Coughing,Death,Yes,original
+Pig,Fever,Reduce Reproductive potential,Agalactia,Loss of milk production,Sloughing of the tail,Yes,original
+Pig,Pyrexia,Oral lesion,Swelling,Lameness,Death,Yes,original
+Pig,Red skin,Loss of appetite,Moist,Lameness,Pains,Yes,original
+Pig,Limping,Skin colour change,Flabby,Raw,Sensitive to touch,Yes,original
+Pig,Groosly enlarged,Skin may thicken,Convulsion,Edematous,Pains,Yes,original
+Pig,Hyperexcitability,Muscular Spasms,Gums,Death,Pains,Yes,original
+Pig,Decreased eyelid,Very cold skin,Lethargy,Lip,Fever,Yes,original
+Pig,Fever,Diarrhea,Muscus,Weight loss,Death,Yes,original
+Pig,Foul Smelling,Diarrhea,Colic,Bloody discharge,Blood Clots,Yes,original
+Pig,Inability to digest,Diarrhea,Dehydration,Weight loss,Anemia,Yes,original
+Pig,Fever,Diarrhea,Pot belly,Death,Loss of appettite,Yes,original
+Pig,Emaciation,Diarrhea,Coughing,Weight loss,Death,Yes,original
+Pig,Respiratory distress,Diarrhea,Death,Reduce milk ,Weight loss,Yes,original
+Pig,lllthrift,Bottle jaw,Strange behaviour,Aneamia,Jaundice,Yes,original
+Pig,Fever,Lameness,Wasting,Blindness,Staggering,Yes,original
+Pig,Fever,Diarrhea,Clearly unthrifty,Weight loss,Good appetite,Yes,original
+Pig,Fever,Dullness,Relunctance to walk,Infected navels,Pains,Yes,original
+Pig,Tenderness,Foot Hot,Facial Paralysis,Weight loss,Pains,Yes,original
+Pig,Fever,Lack of coordination,Painfull to touch,Circling,Depression,Yes,original
+Pig,Swollen,Warm,Constipation,Depression,Bloody,Yes,original
+Pig,Fever,Loss of appetite,Stumbling,Restlessness,Pains,Yes,original
+Pig,Unsteady Gait,Twitching,Blindness,Swelling on joints,Pains,Yes,original
+Pig,Fever,Ulcer,Scabs,Discharge from eye,Pains,Yes,original
+Pig,Smell of ammonia,Ulcer,Depression,Swelling,Pains,Yes,original
+Pig,Fever,Lethargy,Blindness,Inappentence,Increased in breathing,Yes,original
+Pig,Wandering,Circling,Blindness,Head Pressing,Recumbency,Yes,original
+Pig,Tremors,Lying on the side,Difficulty in Swallowing,Death,Not eating,Yes,original
+Pig,Fever,Difficulty in breathing,Coughing,Sneezing,Seizures,Yes,original
+Pig,Swelling,Loss of appetite,Wool loss,Tears,Death,Yes,original
+Pig,Wool is clumped,Feels stiff,Staggering,Skin Rashes,Pains,Yes,original
+Pig,Swaying,Behaviour change,Tremor,Jerky limb movements,Pains,Yes,original
+Pig,Cell Damage,Behaviour change,Weight loss,Pruritis,Death,Yes,original
+Pig,Swelling,Discomfort,Difficulty in rising,Death,Pains,Yes,original
+Pig,Swollen,Hot joints,Pustulses,Difficulty in Walk,Pains,Yes,original
+Pig,Formation of vesicles,Nostrils,Abnormally long leg,Scabs on lip,Pains,Yes,original
+Pig,Skeleten abnormalities,Facial defects,Hair loss,Flat ribs,Underdeveloped muscles,Yes,original
+Tiger,Wether restless,Kicking,Normal appetite,Attempt to urinate,Pains,Yes,original
+Tiger,Inability to stand ,Pains to Walk,Depression,Weakness,Stiffness,Yes,original
+Tiger,Fever,Succumb,Sluggish,Anorexia,Pains,Yes,original
+Tiger,Listless,Bottle jaw,Malpresentation,Death,Oxygen defiency,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Tiger,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Malpresentation,Death,Pains,Yes,original
+Donkey,Fetopelvic dispropotion,Uteria inertia,Fast breathing,Death,Pains,Yes,original
+Donkey,Coughing ,panting,"facial swelling,",Production of mucus,Fatigue,Yes,original
+Donkey,cough,sneeze,droopy wings,twisted neck,droopy wings,Yes,original
+Donkey,Shortness of breath.,Fatigue,chirping,loss of appetite,swollen abdomen,Yes,original
+Donkey,Gasping,coughing ,mild weakness,droopy wings,twisted neck,Yes,original
+Donkey,Excessive blood loss,dizziness and fainting,Blurry vision,watery eyes,slow growth,Yes,original
+Donkey,Nosebleed ,Trauma,mild weakness,Nose picking,Dry air,Yes,original
+Donkey,Bleeding from other parts of the body,confusion,Nasal discharge,loss of alertness, dizziness and fainting,Yes,original
+Donkey,Bad breath,Pawing at the face or nose,cough ,Sneezing,Bleeding from the nose,Yes,original
+Donkey,extending its neck,gasping for air,gasping for breath,difficulty swallowing,gasping for breath,Yes,original
+Donkey,difficulty swallowing,cough ,difficulty swallowing,gasping for air,extending its neck,Yes,original
+Donkey,cough ,gasping for air,Weight loss,gasping for breath,extending its neck,Yes,original
+Donkey,weakness,decreased stool production,distended stomach,heavy breathing,restless movement,Yes,original
+Donkey,Eye redness,Frequent eye Infections,Crusty eye lashes and matting of eyelashes,foul smelling stools, increased passing gas,Yes,original
+Donkey,Excessive eye watering,Eye redness,weakness,Mucus discharge from the eye,Frequent eye Infections,Yes,original
+Donkey,Sudden death,loss of appetite, rapid heartbeats,fluffed feathers,lack of vocalizations,Yes,original
+Donkey,unable to urinate,Lightheadedness ,droopiness,rectal bleeding,swollen abdomen,Yes,original
+Donkey,Extreme thirst,bloody discharge,Loss of appetite,inability to fly,loss of wariness,Yes,original
+Donkey,Egg production stops,Broody behavior,loss of appetite,Weight loss,Constipation,Yes,original
+Donkey,nausea,vomiting,loss of appetite,experiencing changes in weight, pain and bloating,Yes,original
+Donkey,burning ache or pain,vomiting,loss of appetite,experiencing changes in weight, pain and bloating,Yes,original
+Donkey,Continuous loss of weight,Regurgitation of food,wheezing,Excessive food intake,Undigested seeds,Yes,original
+Donkey,loss of appetite,lathargy,abortion,gurgling sound,Depression,Yes,original
+Donkey,fever,mild colic,loss of tail tone,loss of appetite,depression,Yes,original
+Donkey,head tilt,lathargy,lathargy,urine dribbling,inability to rise,Yes,original
+Donkey,fever,loss of appetite,respiratory noise,Weight loss,depression,Yes,original
+Donkey,fever,nasal discharge,muscular stiffness,swollen lymph nodes,depression,Yes,original
+Donkey,sweating,muscular spasms,thirst,Weight loss,difficulty moving and eating,Yes,original
+Donkey,loss of appetite,high body temperaure,lack of appetite,diarrhea,sudden death,Yes,original
+Donkey,sweating,dry or tacky gums,reduced appetite,lying down,dull ness,Yes,original
+Donkey,outstretched neck,dull ness,inappetence,noisy breathing,coughing,Yes,original
+Deer,weight loss,dull ness,inappetence,self-isolation,recumbency,Yes,original
+Deer,weight loss,dull ness,muscles problem,self-isolation,recumbency,Yes,original
+Deer,changed gait,dull ness,muscles problem,Pain,Pains,Yes,original
+Deer,changed gait,dull ness,diffuse,difficulty diagnosis,Anemia,Yes,original
+Deer,Difficulty in breathing,swelling problem,bleeding from wounds,frequent yawning,anorexia,Yes,original
+Deer,undernutrition,drinking polluted water,listlessness,Staggering,anorexia,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,urination problem,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Deer,wasting,stumbling,listlessness,drooling,drooping ears,Yes,original
+Deer,wasting,stumbling,Fever,drooling,drooping ears,Yes,original
+Deer,feline infections,lymphosarcoma,difficulty breating,stomatitis,anaemia,Yes,original
+Deer,sudden death,high temperature,difficulty breating,Weight loss,trembling,Yes,original
+Deer,sudden death,high temperature,difficulty breating,Aneamia,trembling,Yes,original
+Deer,sudden death,high temperature,difficulty breating,Staggering,trembling,Yes,original
+Deer,sudden death,high temperature,rapid pulse and heart rates,Depression,trembling,Yes,original
+Deer,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Deer,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Deer,fever,loss of appetite,rapid pulse and heart rates,lameness in affected leg,depression,Yes,original
+Deer,fever,loss of appetite,swollen teats,lameness in affected leg,depression,Yes,original
+Deer,swelling,nasal discharge,drooling,tiredness,fever,Yes,original
+Deer,eye discharges,nasal discharge,change their normal behaviour,high body temperature,lameness,Yes,original
+Deer,stop eating,stop drinking,change their normal behaviour,Lameness,Pains,Yes,original
+Deer,stop eating,stop drinking,change their normal behaviour,Weight loss,Pains,Yes,original
+Deer,stop eating,stop drinking,change their normal behaviour,Depression,Pains,Yes,original
+Buffaloes,Fever,Difficulty breathing,Thrist and urination,Lethargy,Sneezing,Yes,original
+Buffaloes,Fever,Diarrhea,Nasal Discharge,Lethargy,Blue Eye,Yes,original
+Buffaloes,Fever,Respiratory distress,Weekness in the back legs,Hyperesthesia,Sudden death,Yes,original
+Buffaloes,Ulcers,Diarrhea,Back Pain,Tarry Stool,Enlarged lymph nodes,Yes,original
+Buffaloes,Facial Swelling,Bloody Drool,Abdominal pain,Unable To Eat,Lossened Teeth,Yes,original
+Buffaloes,Fever,Difficulty breathing,Reduce Energy,Weight loss,Enlarged lymph nodes or Swelling,Yes,original
+Buffaloes,Swelling on leg,Painfull,Poor Appetite,Broken Bones,Nasal Discharge,Yes,original
+Buffaloes,Short term lethargy,Loss of  appetite,Poor Appetite,Rapid Heart Rate,Week pulse,Yes,original
+Buffaloes,Swollen lymph nodes,Difficulty walking,Watery Stool,Lethargy,Vaginal Discharge,Yes,original
+Buffaloes,Fever,Diarrhea,Sneezing,Stiffness,Severe weekness and depression,Yes,original
+Buffaloes,Fever,Loss of  appetite,Coughing,Lameness,Swelling of joints,Yes,original
+Buffaloes,Fever,Chronic eye inflamation,Coughing,Lethargy,Neurologic abnormalities,Yes,original
+Buffaloes,Fever,Swelling of face or leg,Coughing,Depression,Pains,Yes,original
+Buffaloes,Diarrhea with muscus,Tensemus,Nose Bleeds,Flatulence,Pains,Yes,original
+Buffaloes,Strong cough,Runny nose,Darkened skin,Lethargy,Loss of appettite,Yes,original
+Buffaloes,Fever,Inflammed eye,Sneezing,Depression,Limping,Yes,original
+Buffaloes,Fever,Difficulty breathing,Poor Appetite,Eye and Skin change,Unable to exercise,Yes,original
+Buffaloes,Fever,Loss of  appetite,Lession on the skin,Lethargy,Joint Pain,Yes,original
+Buffaloes,Lesions in the nasal cavity,Lesions on nose,Vomiting,Noisy Breathing,Lesions on nose,Yes,original
+Buffaloes,Hair loss,Dandruff,Vomiting,Crusting of the skin,Ulcerated skin,Yes,original
+Buffaloes,Greenish-yellow nasal discharge,Lack of pigmentation,Vomiting,Lethargy,Pain on face,Yes,original
+Buffaloes,Dullness,Eye discharge,Fatigue,,,No,added
+Donkey,Dullness,Eye discharge,Itching,,,No,added
+Chicken,Dullness,Eye discharge,Limping,,,No,added
+Dog,Dullness,Eye discharge,Restlessness,Scratching,,No,added
+Dog,Dullness,Fatigue,Itching,Restlessness,,No,added
+Chicken,Dullness,Fatigue,Lesion,,,No,added
+Sheep,Dullness,Fatigue,Restlessness,Scratching,,No,added
+Donkey,Dullness,Hair loss,Limping,Watery eye,,No,added
+Goat,Dullness,Hair loss,Restlessness,Skin rashes,,No,added
+Dog,Dullness,Hair loss,Watery eye,,,No,added
+Donkey,Dullness,Itching,Lesion,Limping,,No,added
+Cat,Dullness,Itching,Restlessness,,,No,added
+Chicken,Dullness,Itching,Scratching,Tiredness,,No,added
+Chicken,Dullness,Itching,Shaking head,Skin rashes,,No,added
+Cat,Dullness,Itching,Skin rashes,,,No,added
+Chicken,Dullness,Lesion,Restlessness,,,No,added
+Cat,Dullness,Lesion,Scratching,,,No,added
+Donkey,Dullness,Lesion,Shaking head,,,No,added
+Goat,Dullness,Lesion,Watery eye,,,No,added
+Cat,Dullness,Limping,Restlessness,Watery eye,,No,added
+Goat,Dullness,Limping,Skin rashes,Sneezing,,No,added
+Sheep,Dullness,Restlessness,Scratching,Watery eye,,No,added
+Sheep,Dullness,Restlessness,Shaking head,,,No,added
+Sheep,Dullness,Scratching,,,,No,added
+Donkey,Dullness,Shaking head,,,,No,added
+Donkey,Dullness,Shaking head,Sneezing,,,No,added
+Buffaloes,Dullness,Shaking head,Tiredness,,,No,added
+Cat,Dullness,Skin rashes,Watery eye,,,No,added
+Donkey,Dullness,Sneezing,,,,No,added
+Goat,Dullness,Tiredness,,,,No,added
+Dog,Eye discharge,Fatigue,,,,No,added
+Sheep,Eye discharge,Fatigue,Hair loss,Sneezing,,No,added
+Cat,Eye discharge,Fatigue,Lesion,,,No,added
+Cow,Eye discharge,Fatigue,Limping,,,No,added
+Horse,Eye discharge,Fatigue,Restlessness,,,No,added
+Goat,Eye discharge,Hair loss,Itching,,,No,added
+Goat,Eye discharge,Hair loss,Lesion,,,No,added
+Cow,Eye discharge,Hair loss,Lesion,Restlessness,,No,added
+Dog,Eye discharge,Hair loss,Scratching,Tiredness,,No,added
+Donkey,Eye discharge,Hair loss,Shaking head,,,No,added
+Dog,Eye discharge,Hair loss,Tiredness,Watery eye,,No,added
+Donkey,Eye discharge,Itching,Lesion,,,No,added
+Goat,Eye discharge,Itching,Limping,,,No,added
+Cat,Eye discharge,Itching,Shaking head,,,No,added
+Sheep,Eye discharge,Itching,Sneezing,,,No,added
+Donkey,Eye discharge,Lesion,Restlessness,,,No,added
+Goat,Eye discharge,Lesion,Skin rashes,,,No,added
+Chicken,Eye discharge,Lesion,Sneezing,,,No,added
+Goat,Eye discharge,Limping,Restlessness,,,No,added
+Donkey,Eye discharge,Limping,Skin rashes,Tiredness,,No,added
+Donkey,Eye discharge,Limping,Watery eye,,,No,added
+Donkey,Eye discharge,Restlessness,,,,No,added
+Cat,Eye discharge,Restlessness,Scratching,,,No,added
+Chicken,Eye discharge,Restlessness,Sneezing,Watery eye,,No,added
+Sheep,Eye discharge,Scratching,Shaking head,Watery eye,,No,added
+Goat,Eye discharge,Scratching,Skin rashes,,,No,added
+Cat,Eye discharge,Scratching,Tiredness,,,No,added
+Donkey,Eye discharge,Shaking head,,,,No,added
+Dog,Eye discharge,Skin rashes,Sneezing,,,No,added
+Goat,Eye discharge,Tiredness,Watery eye,,,No,added
+Donkey,Eye discharge,Watery eye,,,,No,added
+Cat,Fatigue,Hair loss,Scratching,Watery eye,,No,added
+Chicken,Fatigue,Hair loss,Skin rashes,Tiredness,,No,added
+Donkey,Fatigue,Hair loss,Sneezing,Watery eye,,No,added
+Goat,Fatigue,Itching,Restlessness,,,No,added
+Buffaloes,Fatigue,Itching,Scratching,,,No,added
+Sheep,Fatigue,Lesion,Limping,Sneezing,,No,added
+Sheep,Fatigue,Lesion,Skin rashes,Sneezing,,No,added
+Cat,Fatigue,Lesion,Skin rashes,Watery eye,,No,added
+Cat,Fatigue,Limping,,,,No,added
+Cow,Fatigue,Limping,Sneezing,,,No,added
+Chicken,Fatigue,Limping,Watery eye,,,No,added
+Goat,Fatigue,Restlessness,,,,No,added
+Horse,Fatigue,Restlessness,Shaking head,,,No,added
+Cow,Fatigue,Scratching,Shaking head,,,No,added
+Chicken,Fatigue,Shaking head,Skin rashes,,,No,added
+Goat,Fatigue,Shaking head,Tiredness,,,No,added
+Cat,Fatigue,Skin rashes,Sneezing,,,No,added
+Horse,Fatigue,Tiredness,Watery eye,,,No,added
+Sheep,Hair loss,Itching,Limping,,,No,added
+Donkey,Hair loss,Itching,Restlessness,,,No,added
+Donkey,Hair loss,Itching,Restlessness,Skin rashes,,No,added
+Buffaloes,Hair loss,Itching,Skin rashes,,,No,added
+Dog,Hair loss,Itching,Sneezing,,,No,added
+Cow,Hair loss,Itching,Sneezing,Watery eye,,No,added
+Dog,Hair loss,Itching,Tiredness,,,No,added
+Donkey,Hair loss,Lesion,Limping,Restlessness,,No,added
+Donkey,Hair loss,Limping,,,,No,added
+Buffaloes,Hair loss,Limping,Scratching,,,No,added
+Goat,Hair loss,Limping,Tiredness,Watery eye,,No,added
+Cow,Hair loss,Restlessness,Shaking head,Tiredness,,No,added
+Buffaloes,Hair loss,Restlessness,Skin rashes,,,No,added
+Horse,Hair loss,Scratching,Tiredness,,,No,added
+Buffaloes,Hair loss,Skin rashes,Watery eye,,,No,added
+Horse,Hair loss,Sneezing,Watery eye,,,No,added
+Cat,Hair loss,Tiredness,,,,No,added
+Horse,Hair loss,Watery eye,,,,No,added
+Dog,Itching,Lesion,Restlessness,,,No,added
+Horse,Itching,Lesion,Scratching,Skin rashes,,No,added
+Horse,Itching,Lesion,Skin rashes,Tiredness,,No,added
+Buffaloes,Itching,Limping,,,,No,added
+Cat,Itching,Limping,Restlessness,,,No,added
+Sheep,Itching,Limping,Watery eye,,,No,added
+Dog,Itching,Scratching,,,,No,added
+Goat,Itching,Shaking head,Sneezing,,,No,added
+Goat,Itching,Skin rashes,Watery eye,,,No,added
+Horse,Itching,Watery eye,,,,No,added
+Cat,Lesion,Limping,Shaking head,Sneezing,,No,added
+Buffaloes,Lesion,Restlessness,Watery eye,,,No,added
+Buffaloes,Lesion,Scratching,Sneezing,,,No,added
+Cat,Lesion,Scratching,Tiredness,Watery eye,,No,added
+Horse,Lesion,Scratching,Watery eye,,,No,added
+Buffaloes,Lesion,Shaking head,,,,No,added
+Goat,Lesion,Shaking head,Watery eye,,,No,added
+Dog,Lesion,Tiredness,Watery eye,,,No,added
+Goat,Limping,Restlessness,,,,No,added
+Cat,Limping,Restlessness,Scratching,,,No,added
+Dog,Limping,Restlessness,Tiredness,,,No,added
+Goat,Limping,Scratching,,,,No,added
+Cow,Limping,Shaking head,Sneezing,Watery eye,,No,added
+Sheep,Limping,Shaking head,Watery eye,,,No,added
+Goat,Limping,Sneezing,,,,No,added
+Buffaloes,Limping,Sneezing,Watery eye,,,No,added
+Chicken,Limping,Tiredness,Watery eye,,,No,added
+Horse,Limping,Watery eye,,,,No,added
+Sheep,Restlessness,Scratching,,,,No,added
+Horse,Restlessness,Scratching,Shaking head,,,No,added
+Buffaloes,Restlessness,Scratching,Sneezing,,,No,added
+Dog,Restlessness,Scratching,Tiredness,,,No,added
+Buffaloes,Restlessness,Shaking head,Skin rashes,,,No,added
+Chicken,Restlessness,Shaking head,Watery eye,,,No,added
+Chicken,Restlessness,Skin rashes,Sneezing,,,No,added
+Sheep,Restlessness,Skin rashes,Tiredness,,,No,added
+Cat,Restlessness,Sneezing,Tiredness,,,No,added
+Dog,Restlessness,Watery eye,,,,No,added
+Buffaloes,Scratching,Shaking head,Tiredness,,,No,added
+Donkey,Scratching,Shaking head,Watery eye,,,No,added
+Cow,Scratching,Skin rashes,,,,No,added
+Goat,Scratching,Skin rashes,Sneezing,,,No,added
+Donkey,Scratching,Skin rashes,Tiredness,Watery eye,,No,added
+Dog,Scratching,Sneezing,,,,No,added
+Chicken,Scratching,Watery eye,,,,No,added
+Cow,Shaking head,Skin rashes,,,,No,added
+Cow,Shaking head,Skin rashes,Watery eye,,,No,added
+Donkey,Shaking head,Sneezing,Tiredness,,,No,added
+Buffaloes,Shaking head,Sneezing,Watery eye,,,No,added
+Horse,Skin rashes,Sneezing,,,,No,added
+Goat,Skin rashes,Watery eye,,,,No,added
+Goat,Sneezing,Tiredness,,,,No,added
+Goat,Tiredness,Watery eye,,,,No,added
