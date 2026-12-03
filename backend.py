@@ -12,17 +12,14 @@ from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from sklearn.model_selection import StratifiedKFold
-from sklearn.linear_model import LogisticRegression
-from sklearn.dummy import DummyClassifier
 
 warnings.filterwarnings("ignore")
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "animal_condition_merged.csv")
 RISK_CUTOFF = 0.30
-VERSION = "prototype-3.0 (CSV ML + Jeddah GPS + Stray & Dispatch)"
+VERSION = "VetCare-Jeddah v2.0 (RF Classifier + GPS)"
 
-# ---------- 1) Load + clean CSV dataset (No SQL database) ----------
+# ---------- 1) Load & Clean CSV Dataset (No SQL) ----------
 raw = pd.read_csv(PATH)
 raw.columns = raw.columns.str.strip().str.lower()
 if "source" not in raw.columns:
@@ -88,7 +85,7 @@ df = (df.sort_values(["emergency", "is_added"], ascending=[False, True])
 real = df[df.is_added == 0].reset_index(drop=True)
 added = df[df.is_added == 1].reset_index(drop=True)
 
-# ---------- 2) Features + Random Forest ----------
+# ---------- 2) Feature Encoding & Random Forest Model ----------
 ALL = {s for t in df["symptoms"] for s in t}
 cnt = Counter(s for t in real["symptoms"] for s in t)
 keep = sorted(s for s, c in cnt.items() if c >= 3)
@@ -101,6 +98,8 @@ model = RandomForestClassifier(
     300, min_samples_leaf=2, class_weight="balanced_subsample", random_state=0, n_jobs=-1
 ).fit(pd.concat([X_real, X_added], ignore_index=True), np.r_[y_real, y_added])
 
+FEAT_IMP = dict(zip(keep, model.feature_importances_))
+
 FIX = {
     "dogs": "dog", "goats": "goat", "pigs": "pig", "mules": "mule", "moos": "moose",
     "cattle": "cow", "buffaloes": "buffalo", "hyaenas": "hyena", "wolves": "wolf",
@@ -109,7 +108,7 @@ FIX = {
 }
 SPECIES = sorted({FIX.get(a, a) for a in real["animalname"]})
 
-# ---------- 3) Safety rules ----------
+# ---------- 3) Clinical Safety Rules ----------
 RED_PATTERNS = [
     "seizure", "convuls", "bleed", "blood", "paraly", "breathing difficulty",
     "dyspnea", "death", "stumbling", "epistaxis", "abortion",
@@ -118,7 +117,7 @@ URGENT_TEXT = [
     r"collaps", r"unconscious", r"not breathing", r"(can'?t|cannot|unable to) breathe",
     r"struggling to breathe", r"gasping", r"(can'?t|cannot|unable to) stand", r"poison",
     r"hit by (a )?car", r"chok(e|ing)", r"\bfits?\b", r"seizure", r"convuls",
-    r"won'?t stop bleeding", r"heavy bleeding", r"bleeding a lot", r"trapped", r"stuck",
+    r"won'?t stop bleeding", r"heavy bleeding", r"bleeding a lot",
 ]
 TEMP_RANGE_F = {
     "dog": (101.0, 102.5), "cat": (100.5, 102.5), "cow": (100.4, 102.8), "buffalo": (100.4, 102.8),
@@ -128,26 +127,32 @@ TEMP_RANGE_F = {
 
 def safety_check(species, symptoms, text="", temp=None):
     why = []
-    why += [f"urgent sign: {s}" for s in symptoms if any(p in s for p in RED_PATTERNS)]
+    why += [f"Urgent clinical sign: {s}" for s in symptoms if any(p in s for p in RED_PATTERNS)]
     t = (text or "").lower().replace("\u2019", "'")
-    why += [f"urgent wording in the report: '{m.group(0)}'" for p in URGENT_TEXT for m in [re.search(p, t)] if m]
+    why += [f"Urgent phrase detected: '{m.group(0)}'" for p in URGENT_TEXT for m in [re.search(p, t)] if m]
     r = TEMP_RANGE_F.get(species)
     if temp is not None and r:
         if temp >= r[1] + 1.5:
-            why.append(f"high temperature {temp}F (normal {r[0]}-{r[1]}F for {species})")
+            why.append(f"High fever {temp}°F (normal {r[0]}–{r[1]}°F for {species})")
         if temp <= r[0] - 2.0:
-            why.append(f"low temperature {temp}F (normal {r[0]}-{r[1]}F for {species})")
+            why.append(f"Hypothermia {temp}°F (normal {r[0]}–{r[1]}°F for {species})")
     return list(dict.fromkeys(why))
 
 def risk_assessment(symptoms):
     known = [s for s in symptoms if s in ALL]
     usable = [s for s in known if s in keep]
     if not known or not usable:
-        return {"label": "Unavailable", "p": None, "used": usable}
+        return {"label": "Unavailable", "p": None, "used": usable, "drivers": []}
     p = float(model.predict_proba(encode([tuple(usable)]))[0, 1])
-    return {"label": "Dangerous" if p >= RISK_CUTOFF else "Not dangerous", "p": p, "used": usable}
+    drivers = sorted(usable, key=lambda s: FEAT_IMP.get(s, 0.0), reverse=True)
+    return {
+        "label": "Dangerous" if p >= RISK_CUTOFF else "Not dangerous",
+        "p": p,
+        "used": usable,
+        "drivers": drivers,
+    }
 
-# ---------- A) Local symptom extractor ----------
+# ---------- 4) Symptom Extractor & First-Aid Knowledge Base ----------
 OWNER_WORDS = {
     "throwing up": "vomiting", "threw up": "vomiting", "puking": "vomiting", "vomit": "vomiting",
     "runny stool": "diarrhea", "loose stool": "diarrhea", "diarrhoea": "diarrhea",
@@ -172,25 +177,24 @@ def extract_symptoms(text):
 def follow_up_questions(species, symptoms, text, temp):
     q = []
     if not any(p in s for s in symptoms for p in ["breath", "dyspnea"]):
-        q.append("Is the animal breathing normally (no gasping, no open-mouth breathing)?")
+        q.append("Is the animal breathing normally (no gasping or open-mouth breathing)?")
     if not any("bleed" in s or "blood" in s for s in symptoms):
-        q.append("Is there any bleeding or blood in stool, urine or vomit?")
+        q.append("Is there any bleeding or blood in stool, urine, or vomit?")
     if not any("seiz" in s or "convuls" in s for s in symptoms):
-        q.append("Has the animal had a fit, collapse or loss of consciousness?")
+        q.append("Has the animal had a seizure, collapse, or loss of consciousness?")
     if temp is None:
-        q.append("Can you take the temperature? (Enter it in °F)")
-    q.append("Since when are the signs present, and are they getting worse?")
+        q.append("Can you measure the body temperature (°F)?")
+    q.append("When did the signs start, and are they worsening?")
     return q[:4]
 
-# ---------- B) First-aid knowledge base ----------
 KB = [
-    ("Seizures / convulsions", "Keep the animal away from hazards and do not put anything in its mouth. Keep it quiet and warm and go to a vet immediately.", "seizure fits convulsions shaking collapse"),
-    ("Breathing difficulty", "Keep the animal calm, avoid stress and heat, and get to a vet immediately. Do not force food or water.", "breathing difficulty gasping panting dyspnea cough"),
-    ("Bleeding", "Apply gentle direct pressure with a clean cloth. Do not remove soaked cloth, add more on top. Go to a vet.", "bleeding blood wound nosebleed"),
-    ("Vomiting and diarrhea", "Offer small amounts of water. Dehydration can develop quickly in young or small animals - contact a vet if it continues or there is blood.", "vomiting diarrhea loose stool dehydration"),
-    ("Fever", "Provide shade and water. Do not give human medicine. A vet should check a persistent or high fever.", "fever high temperature hot weakness"),
-    ("Mild skin or eye irritation", "Prevent scratching, keep the area clean and watch for change. Book a routine vet visit if it continues.", "itching scratching skin rashes eye discharge watery eye hair loss lesion"),
-    ("Bloat", "A swollen hard belly with discomfort can be life-threatening in many species. Go to a vet immediately.", "bloat swollen belly distended abdomen"),
+    ("Seizures / Convulsions", "Keep the animal away from sharp objects and never put anything in its mouth. Keep it quiet, warm, and transport to a vet immediately.", "seizure fits convulsions shaking collapse"),
+    ("Breathing Difficulty", "Keep the animal calm, cool, and stress-free. Do not force food or water, and head to an emergency vet immediately.", "breathing difficulty gasping panting dyspnea cough"),
+    ("Active Bleeding", "Apply firm, gentle pressure using a clean cloth. If soaked, layer another cloth on top without removing the first. Seek immediate vet care.", "bleeding blood wound nosebleed"),
+    ("Vomiting & Diarrhea", "Offer small sips of water. Dehydration escalates rapidly in small or young animals—contact a vet if persistent or bloody.", "vomiting diarrhea loose stool dehydration"),
+    ("Fever / Elevated Temperature", "Move the animal to a cool, shaded area with fresh water. Never give human medications. Have a vet evaluate persistent fever.", "fever high temperature hot weakness"),
+    ("Skin or Eye Irritation", "Prevent scratching or rubbing, keep the area clean, and monitor closely. Schedule a veterinary visit if signs persist.", "itching scratching skin rashes eye discharge watery eye hair loss lesion"),
+    ("Suspected Bloat", "A hard, swollen abdomen with restlessness is life-threatening. Transport to an emergency clinic immediately.", "bloat swollen belly distended abdomen"),
 ]
 _tf = TfidfVectorizer().fit([k[2] + " " + k[0] for k in KB])
 _kb = _tf.transform([k[2] + " " + k[0] for k in KB])
@@ -204,7 +208,7 @@ def retrieve_guidance(symptoms, text):
         return None
     return {"topic": KB[i][0], "text": KB[i][1], "score": round(float(s[i]), 2)}
 
-# ---------- C) Jeddah Real Clinics, Districts & Rescue Units ----------
+# ---------- 5) Jeddah Clinics, Districts & Emergency Unit ----------
 JEDDAH_CLINICS = [
     {
         "name": "European Veterinary Clinic",
@@ -288,15 +292,6 @@ JEDDAH_UNITS = [
     {"unit_id": "JED-AMB-03", "driver": "Capt. Omar Al-Zahrani", "phone": "+966 50 112 3403", "base": "South/East Jeddah (Al Naseem)", "lat": 21.5150, "lon": 39.2350},
 ]
 
-STRAY_CONDITIONS = {
-    "Injured / Bleeding": ("heavy bleeding injured wound", "Critical"),
-    "Trapped / Stuck": ("trapped stuck unable to move", "Critical"),
-    "Difficulty Breathing / Collapse": ("struggling to breathe collapsed", "Critical"),
-    "Sick / Weak": ("weakness tiredness loss of appetite", "High"),
-    "Newborn / Orphaned": ("weakness cold dehydration", "High"),
-    "Appears Healthy but Lost": ("", "Medium"),
-}
-
 CATEGORY = {
     **{s: "small" for s in ["dog", "cat", "rabbit", "hamster", "fox", "snake", "turtle"]},
     **{s: "large" for s in ["cow", "buffalo", "sheep", "goat", "horse", "pig", "donkey", "mule", "deer", "elk", "wapiti", "reindeer", "moose", "elephant"]},
@@ -330,17 +325,8 @@ def assign_nearest_unit(target_lat, target_lon):
     for u in JEDDAH_UNITS:
         dist = haversine_km(u["lat"], u["lon"], target_lat, target_lon)
         if best is None or dist < best["distance_km"]:
-            eta = max(2, int(round((dist / 40.0) * 60 + 2)))
-            best = {
-                **u,
-                "start_lat": u["lat"],
-                "start_lon": u["lon"],
-                "curr_lat": u["lat"],
-                "curr_lon": u["lon"],
-                "distance_km": dist,
-                "remaining_km": dist,
-                "eta_min": eta,
-            }
+            eta = max(3, int(round((dist / 40.0) * 60 + 2)))
+            best = {**u, "distance_km": dist, "eta_min": eta}
     return best
 
 def find_clinics(species, area=None, lat=None, lon=None, emergency_only=False):
@@ -356,15 +342,12 @@ def find_clinics(species, area=None, lat=None, lon=None, emergency_only=False):
 
         dist_km = haversine_km(u_lat, u_lon, c["lat"], c["lon"])
         eta_min = max(4, int(round((dist_km / 35.0) * 60 + 3)))
-        status = "24/7 Emergency Available" if c["emergency_24h"] else "Regular Hours - Call Ahead"
-
         results.append({
             "distance_km": dist_km,
             "eta_min": eta_min,
             "name": c["name"],
             "district": c["district"],
             "address": c["address"],
-            "status": status,
             "emergency_24h": c["emergency_24h"],
             "phone": c["phone"],
             "services": c["services"],
@@ -380,7 +363,7 @@ def find_clinics(species, area=None, lat=None, lon=None, emergency_only=False):
     results.sort(key=lambda x: (not x["emergency_24h"] if emergency_only else False, x["distance_km"]))
     return results
 
-# ---------- D) In-memory Case, Stray Rescue & Dispatch Store (Zero SQL) ----------
+# ---------- 6) Classification Pipeline & Session Store ----------
 AUDIT, CASES = [], {}
 
 def log(case_id, event, **kw):
@@ -403,167 +386,84 @@ def assess(species, text, picked, temp, age, area, phone="", case_id=None, lat=N
     pri = draft_priority(urgent, risk)
 
     if urgent:
-        level, note = "EMERGENCY", "A safety rule fired. Treat as an emergency."
+        level = "EMERGENCY"
     elif risk["label"] == "Dangerous":
-        level, note = "EMERGENCY", "The risk model rates this as dangerous."
+        level = "EMERGENCY"
     elif risk["label"] == "Not dangerous":
-        level, note = "POSSIBLY NOT AN EMERGENCY", "Low confidence. If the animal gets worse, treat it as an emergency."
+        level = "POSSIBLY NOT AN EMERGENCY"
     else:
-        level, note = "UNAVAILABLE", "Not enough recognised information. Please add more symptoms or call a vet."
+        level = "UNAVAILABLE"
 
     u_lat, u_lon, loc_label = resolve_coordinates(area, lat, lon)
     new = case_id is None
     cid = case_id or "VET-" + uuid.uuid4().hex[:8].upper()
     ver = (CASES[cid]["version"] + 1) if cid in CASES else 1
 
-    unit = CASES[cid]["dispatch_unit"] if (cid in CASES and "dispatch_unit" in CASES[cid]) else assign_nearest_unit(u_lat, u_lon)
-    d_status = CASES[cid]["dispatch_status"] if (cid in CASES and "dispatch_status" in CASES[cid]) else ("Dispatching" if level == "EMERGENCY" else "Standby")
-
     rec = dict(
-        case_id=cid, case_type="Owner Emergency", version=ver,
+        case_id=cid,
+        version=ver,
         time=dt.datetime.now().isoformat(timespec="seconds"),
-        species=species, symptoms=syms, temp=temp, age=age, area=area,
-        lat=u_lat, lon=u_lon, location_label=loc_label, gps_used=(lat is not None and lon is not None),
-        urgent_reasons=urgent, p_dangerous=risk["p"], level=level, draft_priority=pri,
+        species=species,
+        symptoms=syms,
+        drivers=risk["drivers"],
+        temp=temp,
+        age=age,
+        area=area,
+        lat=u_lat,
+        lon=u_lon,
+        location_label=loc_label,
+        gps_used=(lat is not None and lon is not None),
+        urgent_reasons=urgent,
+        p_dangerous=risk["p"],
+        level=level,
+        draft_priority=pri,
         vet_priority=CASES.get(cid, {}).get("vet_priority"),
         vet_notes=CASES.get(cid, {}).get("vet_notes", ""),
-        contact_given=bool(phone), system=VERSION,
-        dispatch_unit=unit, dispatch_status=d_status, dispatch_progress=0.15 if d_status == "Dispatching" else 0.0,
-    )
-    CASES[cid] = rec
-    log(cid, "created" if new else "updated", version=ver, level=level, priority=pri, urgent=len(urgent), location=loc_label)
-
-    rec["note"] = note
-    rec["guidance"] = retrieve_guidance(syms, text)
-    rec["clinics"] = find_clinics(species, area=area, lat=lat, lon=lon, emergency_only=(level == "EMERGENCY"))
-    rec["questions"] = follow_up_questions(species, syms, text, temp)
-    rec["phone_kept_local"] = phone
-    return rec
-
-def report_stray(species, condition, description, area, reporter_name="", reporter_phone="", urgent_flag=False, lat=None, lon=None):
-    """Create a stray animal rescue case with GPS routing and Jeddah unit dispatch."""
-    species = FIX.get(norm(species), norm(species))
-    cond_text, base_pri = STRAY_CONDITIONS.get(condition, ("", "High"))
-    combined_text = f"{cond_text} {description}".strip()
-    syms = sorted(set(extract_symptoms(combined_text)))
-    urgent = safety_check(species, syms, combined_text, None)
-    risk = risk_assessment(syms)
-
-    if urgent_flag or urgent or base_pri == "Critical":
-        level = "EMERGENCY"
-        pri = "Critical"
-    elif risk["label"] == "Dangerous" or base_pri == "High":
-        level = "EMERGENCY"
-        pri = "High"
-    else:
-        level = "POSSIBLY NOT AN EMERGENCY"
-        pri = "Medium"
-
-    u_lat, u_lon, loc_label = resolve_coordinates(area, lat, lon)
-    cid = "STRAY-" + uuid.uuid4().hex[:6].upper()
-    unit = assign_nearest_unit(u_lat, u_lon)
-
-    rec = dict(
-        case_id=cid, case_type="Stray Rescue", version=1,
-        time=dt.datetime.now().isoformat(timespec="seconds"),
-        species=species, condition=condition, description=description,
-        symptoms=syms, temp=None, age="unknown", area=area,
-        lat=u_lat, lon=u_lon, location_label=loc_label, gps_used=(lat is not None and lon is not None),
-        urgent_reasons=urgent + (["Reporter marked immediate danger"] if urgent_flag else []),
-        p_dangerous=risk["p"], level=level, draft_priority=pri,
-        vet_priority=None, vet_notes="",
-        reporter_name=reporter_name or "Anonymous Citizen",
-        contact_given=bool(reporter_phone), phone_kept_local=reporter_phone,
+        contact_given=bool(phone),
+        phone_kept_local=phone,
         system=VERSION,
-        dispatch_unit=unit, dispatch_status="Dispatching", dispatch_progress=0.15,
+        dispatch_unit=assign_nearest_unit(u_lat, u_lon) if level == "EMERGENCY" else None,
+        guidance=retrieve_guidance(syms, text),
+        clinics=find_clinics(species, area=area, lat=lat, lon=lon, emergency_only=(level == "EMERGENCY")),
+        questions=follow_up_questions(species, syms, text, temp),
     )
-    rec["note"] = f"Stray {species} reported ({condition}) at {loc_label}."
-    rec["guidance"] = retrieve_guidance(syms, combined_text)
-    rec["clinics"] = find_clinics(species, area=area, lat=lat, lon=lon, emergency_only=(pri == "Critical"))
-    rec["questions"] = [
-        "Is the animal near moving traffic in Jeddah?",
-        "Can you stay safely nearby until the rescue unit arrives?",
-        "Is the animal approachable or aggressive/frightened?",
-    ]
     CASES[cid] = rec
-    log(cid, "stray_reported", version=1, level=level, priority=pri, condition=condition, location=loc_label)
+    log(cid, "classified" if new else "reclassified", version=ver, level=level, priority=pri, location=loc_label)
     return rec
-
-def update_dispatch_status(case_id, new_status, live_amb_lat=None, live_amb_lon=None):
-    """Advance ambulance dispatch stage or update live ambulance GPS coordinates."""
-    if case_id not in CASES:
-        return None
-    c = CASES[case_id]
-    u = c["dispatch_unit"]
-    progress_map = {"Standby": 0.0, "Dispatching": 0.20, "En Route": 0.60, "Arrived": 1.0, "Completed": 1.0}
-    c["dispatch_status"] = new_status
-    prog = progress_map.get(new_status, c.get("dispatch_progress", 0.2))
-    c["dispatch_progress"] = prog
-
-    if live_amb_lat is not None and live_amb_lon is not None:
-        u["curr_lat"] = float(live_amb_lat)
-        u["curr_lon"] = float(live_amb_lon)
-    else:
-        u["curr_lat"] = round(u["start_lat"] + (c["lat"] - u["start_lat"]) * prog, 6)
-        u["curr_lon"] = round(u["start_lon"] + (c["lon"] - u["start_lon"]) * prog, 6)
-
-    rem_km = 0.0 if new_status in ("Arrived", "Completed") else haversine_km(u["curr_lat"], u["curr_lon"], c["lat"], c["lon"])
-    eta_min = 0 if rem_km == 0 else max(1, int(round((rem_km / 40.0) * 60 + 1)))
-    u["remaining_km"] = rem_km
-    u["eta_min"] = eta_min
-    log(case_id, "dispatch_update", status=new_status, remaining_km=rem_km, eta_min=eta_min)
-    return c
 
 def explain(rec):
     s = ", ".join(rec["symptoms"]) or "none recognised"
-    if rec.get("case_type") == "Stray Rescue":
-        return f"Stray {rec['species']} reported ({rec.get('condition', 'in need')}) at {rec['location_label']}. Nearest Jeddah unit {rec['dispatch_unit']['unit_id']} assigned."
     if rec["level"] == "EMERGENCY":
-        why = "; ".join(rec["urgent_reasons"]) if rec["urgent_reasons"] else f"the model estimates a risk of {rec['p_dangerous']:.0%}"
-        return f"Signs noted: {s}. This is treated as an emergency because {why}. Please contact a vet in Jeddah now."
+        if rec["urgent_reasons"]:
+            why = "; ".join(rec["urgent_reasons"])
+        else:
+            why = f"the Random Forest classifier predicts a {rec['p_dangerous']:.0%} emergency risk"
+        return f"**Detected symptoms:** {s}. Classified as **EMERGENCY** because {why}."
     if rec["level"] == "POSSIBLY NOT AN EMERGENCY":
-        return f"Signs noted: {s}. No urgent warning sign was found and the estimated risk is low ({rec['p_dangerous']:.0%}), but this is a low-confidence result. Watch the animal and see a vet if anything changes."
-    return f"Signs noted: {s}. There is not enough recognised information to estimate the risk. Please add details or call a vet."
+        return f"**Detected symptoms:** {s}. No critical red-flag signs were found and predicted emergency risk is low (**{rec['p_dangerous']:.0%}**). Monitor closely and consult a vet if symptoms worsen."
+    return f"**Detected symptoms:** {s}. Not enough recognized symptoms from the clinical dataset to classify risk—please select symptoms from the list or contact a Jeddah clinic."
 
 def vet_review(case_id, priority, notes, vet_name="vet"):
     if case_id not in CASES:
-        return "Unknown case id."
+        return "Unknown case ID."
     c = CASES[case_id]
     c["version"] += 1
     c["vet_priority"] = priority
     c["vet_notes"] = notes
     log(case_id, "vet_review", version=c["version"], priority=priority, by=vet_name)
-    return f"Saved. Case {case_id} is now version {c['version']}."
+    return f"Saved review for {case_id} (v{c['version']})."
 
-def save_audit(path="audit_log.csv"):
-    pd.DataFrame(AUDIT).to_csv(path, index=False)
-    return path
-
-def cv_eval(make, use_added, seeds=5):
-    rows = []
-    for sd in range(seeds):
-        for tr, te in StratifiedKFold(5, shuffle=True, random_state=sd).split(X_real, y_real):
-            Xt, yt = X_real.iloc[tr], y_real[tr]
-            if use_added:
-                Xt, yt = pd.concat([Xt, X_added], ignore_index=True), np.r_[yt, y_added]
-            m = make().fit(Xt, yt)
-            p = m.predict_proba(X_real.iloc[te])[:, 1] if hasattr(m, "predict_proba") and len(m.classes_) > 1 else np.full(len(te), float(m.predict(X_real.iloc[te][:1])[0]))
-            red = np.array([any(q in s for s in real["symptoms"].iloc[i] for q in RED_PATTERNS) for i in te])
-            rows.append((y_real[te], p, red))
-    y = np.concatenate([r[0] for r in rows])
-    p = np.concatenate([r[1] for r in rows])
-    red = np.concatenate([r[2] for r in rows])
-    flag = (p >= RISK_CUTOFF) | red
+def dataset_summary():
     return {
-        "emergencies missed": f"{((y == 1) & ~flag).sum()/seeds:.1f} of {(y == 1).sum()//seeds}",
-        "not-emergency found": f"{((y == 0) & ~flag).sum()/seeds:.1f} of {(y == 0).sum()//seeds}",
+        "total_raw_rows": len(raw),
+        "unique_symptom_profiles": len(df),
+        "emergency_profiles": int(df["emergency"].sum()),
+        "non_emergency_profiles": int((df["emergency"] == 0).sum()),
+        "tracked_symptoms": len(keep),
+        "species_supported": len(SPECIES),
     }
 
-cands = {
-    "Majority baseline": lambda: DummyClassifier(strategy="prior"),
-    "Logistic Regression": lambda: LogisticRegression(max_iter=2000, class_weight="balanced"),
-    "Random Forest (final model)": lambda: RandomForestClassifier(200, min_samples_leaf=2, class_weight="balanced_subsample", random_state=0, n_jobs=-1),
-}
+def top_predictive_symptoms(n=10):
+    items = sorted(FEAT_IMP.items(), key=lambda x: x[1], reverse=True)[:n]
+    return pd.DataFrame(items, columns=["Symptom", "Importance"]).set_index("Symptom")
 
-def run_validation():
-    return pd.DataFrame({k: cv_eval(f, True) for k, f in cands.items()}).T
