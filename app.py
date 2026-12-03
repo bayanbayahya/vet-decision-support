@@ -525,3 +525,4 @@ else:
         else:
             st.info("No audit events logged yet.")
 
+
