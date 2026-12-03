@@ -465,7 +465,7 @@ else:
 
     with t1:
         stats = B.dataset_summary()
-        st.write("**Training Dataset (`animal_condition_merged.csv`)**")
+        st.write("**Training Dataset (`animal_condition_class.csv`)**")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Unique Profiles", stats["unique_symptom_profiles"])
         m2.metric("Emergency Cases", stats["emergency_profiles"])
