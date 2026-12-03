@@ -3,7 +3,7 @@ import streamlit as st
 from streamlit_geolocation import streamlit_geolocation
 import backend as B
 
-st.set_page_config(page_title="VetCare Jeddah — Animal Condition Classifier", page_icon="🐾", layout="centered")
+st.set_page_config(page_title="VetCare — Animal Condition Classifier", page_icon="🐾", layout="centered")
 st.markdown("""<style>
 .block-container{max-width:920px;padding-top:1rem}
 .hero{text-align:center;padding:1.35rem 1.2rem;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;border-radius:16px;margin-bottom:1rem;box-shadow:0 4px 14px rgba(29,78,216,0.18)}
