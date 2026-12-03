@@ -15,7 +15,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 warnings.filterwarnings("ignore")
 
-PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "animal_condition_merged.csv")
+PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "animal_condition_class.csv")
 RISK_CUTOFF = 0.30
 VERSION = "VetCare-Jeddah v2.2 (RF Classifier + Profile + Feedback)"
 
