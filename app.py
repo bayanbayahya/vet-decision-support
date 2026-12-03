@@ -6,13 +6,16 @@ import backend as B
 st.set_page_config(page_title="VetCare Jeddah — Animal Condition Classifier", page_icon="🐾", layout="centered")
 st.markdown("""<style>
 .block-container{max-width:920px;padding-top:1rem}
-.hero{text-align:center;padding:1.45rem 1.2rem;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;border-radius:16px;margin-bottom:1.1rem;box-shadow:0 4px 14px rgba(29,78,216,0.18)}
-.hero h1{color:#fff;margin:.2rem 0;font-size:1.9rem;font-weight:800} .hero p{margin:0;opacity:.92;font-size:1rem}
+.hero{text-align:center;padding:1.35rem 1.2rem;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;border-radius:16px;margin-bottom:1rem;box-shadow:0 4px 14px rgba(29,78,216,0.18)}
+.hero h1{color:#fff;margin:.15rem 0;font-size:1.85rem;font-weight:800} .hero p{margin:0;opacity:.92;font-size:0.98rem}
 .big{border-radius:14px;padding:1.15rem 1.35rem;margin:.7rem 0;border-left:10px solid var(--c);background:var(--b)}
-.big .t{font-size:1.55rem;font-weight:800;color:var(--c)} .big .s{font-size:1rem;color:#1e293b;margin-top:.3rem}
+.big .t{font-size:1.5rem;font-weight:800;color:var(--c)} .big .s{font-size:1rem;color:#1e293b;margin-top:.3rem}
 .clinic-card{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid #2563eb;border-radius:12px;padding:0.95rem 1.15rem;margin-bottom:0.75rem}
 .track-card{background:#fef2f2;border:1.5px solid #fca5a5;border-left:6px solid #dc2626;border-radius:12px;padding:1rem 1.2rem;margin:0.8rem 0}
 .profile-banner{background:#eff6ff;border:1px solid #bfdbfe;border-left:5px solid #1d4ed8;border-radius:10px;padding:0.75rem 1rem;margin-bottom:0.8rem}
+.step-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;height:100%}
+.step-card h4{margin:0 0 0.35rem 0;color:#1e3a8a;font-size:1.02rem}
+.step-card p{margin:0;color:#334155;font-size:0.92rem;line-height:1.45}
 .chip{display:inline-block;background:#e0e7ff;color:#1e3a8a;padding:3px 10px;border-radius:999px;font-size:0.85rem;font-weight:600;margin:2px 4px 2px 0}
 .stButton>button{border-radius:10px;font-weight:600}
 </style>""", unsafe_allow_html=True)
@@ -34,10 +37,18 @@ LEVEL = {
     "UNAVAILABLE": ("#475569", "#f1f5f9", "❓ NO SYMPTOMS SELECTED", "Please select at least one symptom to classify the condition."),
 }
 
+FEEDBACK_OUTCOMES = [
+    "Accurate & Helpful",
+    "Predicted Emergency, But Was Mild",
+    "Predicted Mild, But Was Emergency",
+    "Feature Suggestion",
+]
+
+# ---------- HEADER & TOP NAVIGATION (ONLY PLACE FOR PAGE LINKS) ----------
 st.markdown(
-    "<div class='hero'><div style='font-size:2.1rem'>🐾</div>"
+    "<div class='hero'><div style='font-size:2rem'>🐾</div>"
     "<h1>VetCare Jeddah — Animal Condition Classifier</h1>"
-    "<p>Machine Learning Symptom Triage & Nearest Veterinary Clinic Routing</p></div>",
+    "<p>AI Symptom Triage, Emergency Ambulance Dispatch & Jeddah Clinic Routing</p></div>",
     unsafe_allow_html=True,
 )
 
@@ -188,80 +199,80 @@ def result_view(r):
         pts = [{"lat": r["lat"], "lon": r["lon"]}] + [{"lat": c["lat"], "lon": c["lon"]} for c in r["clinics"][:3]]
         st.map(pd.DataFrame(pts), zoom=11)
 
-    # Inline Feedback Section for Closed-Loop Improvement
+    # Inline Feedback Box
     st.divider()
-    with st.expander("💬 Rate This Triage & Help Enhance the App"):
+    with st.expander("💬 Rate This Result"):
         with st.form(f"quick_fb_{r['case_id']}"):
             f1, f2 = st.columns(2)
             with f1:
-                outcome = st.selectbox("Triage Result Accuracy", ["Accurate & Helpful", "Urgency Too High", "Urgency Too Low"])
+                outcome = st.selectbox("Was the triage result accurate?", FEEDBACK_OUTCOMES[:3])
             with f2:
-                rating = st.slider("Experience Rating (1–5)", 1, 5, 5)
-            note = st.text_input("Suggestions to improve classification or ambulance routing (optional)")
-            if st.form_submit_button("Submit Feedback", use_container_width=True):
+                rating = st.slider("Rating (1–5)", 1, 5, 5)
+            note = st.text_input("Optional note")
+            if st.form_submit_button("Submit Rating", use_container_width=True):
                 B.submit_feedback(rating, "Case Triage", outcome, note, case_id=r["case_id"])
-                st.success("✅ Thank you! Your feedback has been logged to improve the system.")
+                st.success("✅ Feedback saved!")
 
-# ---------- PAGE 1: HOME ----------
+# ---------- PAGE 1: HOME (CLEAN & SIMPLE — NO DUPLICATE NAV BUTTONS) ----------
 if ss.page == "home":
-    st.markdown("### Instant AI Triage & Veterinary Decision Support")
     st.write(
-        "Select an animal's species and observed symptoms to classify whether the condition is a **Critical / Emergency** "
-        "or **Non-Emergency** case, call a Jeddah emergency ambulance if critical, and view the nearest veterinary clinics."
+        "Check your animal's condition in seconds: select the species and symptoms to detect **Critical / Emergency** cases, "
+        "dispatch an emergency ambulance in Jeddah, and find the nearest veterinary clinic."
     )
-    st.button("🚨  CLASSIFY ANIMAL CONDITION NOW", on_click=go, args=("report",), type="primary", use_container_width=True)
+    st.button("🚨  Classify Animal Condition Now", on_click=go, args=("report",), type="primary", use_container_width=True)
 
+    st.write("")
     c1, c2, c3 = st.columns(3)
-    c1.button("🐾 Owner & Pet Profile", on_click=go, args=("profile",), use_container_width=True)
-    c2.button("🏥 Jeddah Clinics", on_click=go, args=("clinics",), use_container_width=True)
-    c3.button("💬 App Feedback", on_click=go, args=("feedback",), use_container_width=True)
-
-    st.divider()
-    col_a, col_b, col_c = st.columns(3)
-    col_a.info("**1. Hybrid Triage**\nCombines red-flag clinical rules with a 300-tree Random Forest model.")
-    col_b.info("**2. Ambulance Dispatch**\nOne-click ambulance dispatch and live tracking for critical cases.")
-    col_c.info("**3. Closed-Loop Learning**\nPet profiles, vet review, and owner feedback enhance accuracy.")
+    with c1:
+        st.markdown(
+            "<div class='step-card'><h4>1. Select Symptoms</h4>"
+            "<p>Choose the animal species, location, and observed clinical symptoms.</p></div>",
+            unsafe_allow_html=True,
+        )
+    with c2:
+        st.markdown(
+            "<div class='step-card'><h4>2. Instant Classification</h4>"
+            "<p>AI evaluates emergency risk and unlocks one-click ambulance dispatch for critical cases.</p></div>",
+            unsafe_allow_html=True,
+        )
+    with c3:
+        st.markdown(
+            "<div class='step-card'><h4>3. Nearest Jeddah Clinics</h4>"
+            "<p>See closest veterinary clinics ranked by GPS distance, ETA, and 24/7 availability.</p></div>",
+            unsafe_allow_html=True,
+        )
 
     if ss.case in B.CASES:
         st.divider()
         st.subheader("Latest Classified Case")
         result_view(B.CASES[ss.case])
 
+    st.write("")
     st.caption("Research prototype — decision support only; a licensed veterinarian makes the final clinical decision.")
 
 # ---------- PAGE 2: CLASSIFY CASE ----------
 elif ss.page == "report":
-    st.header("🚨 Classify Animal Condition")
+    st.subheader("🚨 Classify Animal Condition")
     prev = B.CASES.get(ss.case)
     prof = ss.profile
 
     if prof:
-        p_col1, p_col2 = st.columns([3, 1])
-        with p_col1:
-            st.markdown(
-                f"<div class='profile-banner'>🐾 <strong>Saved Pet Profile Active:</strong> "
-                f"{prof['pet_name'] or 'Pet'} ({prof['species'].title()}, {prof['age']}) · "
-                f"Owner: {prof['owner_name'] or 'N/A'} ({prof['area']})</div>",
-                unsafe_allow_html=True,
-            )
-        with p_col2:
-            st.button("Edit Profile", on_click=go, args=("profile",), use_container_width=True)
+        st.markdown(
+            f"<div class='profile-banner'>🐾 <strong>Saved Pet Profile Active:</strong> "
+            f"{prof['pet_name'] or 'Pet'} ({prof['species'].title()}, {prof['age']}) · "
+            f"Owner: {prof['owner_name'] or 'N/A'} ({prof['area']})</div>",
+            unsafe_allow_html=True,
+        )
 
     gps_widget("report")
 
-    default_species = (
-        prev["species"] if prev else (prof["species"] if prof else "dog")
-    )
-    default_age = (
-        prev["age"] if prev else (prof["age"] if prof else "adult")
-    )
+    default_species = prev["species"] if prev else (prof["species"] if prof else "dog")
+    default_age = prev["age"] if prev else (prof["age"] if prof else "adult")
     default_area = (
         prev["area"] if prev and prev["area"] in B.AREAS
         else (prof["area"] if prof and prof["area"] in B.AREAS else B.AREAS[0])
     )
-    default_phone = (
-        prev["phone_kept_local"] if prev else (prof["phone"] if prof else "")
-    )
+    default_phone = prev["phone_kept_local"] if prev else (prof["phone"] if prof else "")
     age_opts = ["young", "adult", "old"]
 
     with st.form("classify_form"):
@@ -310,14 +321,13 @@ elif ss.page == "report":
 
 # ---------- PAGE 3: OWNER & PET PROFILE ----------
 elif ss.page == "profile":
-    st.header("🐾 Owner & Pet Profile")
-    st.write("Save your owner and pet details in session memory to auto-fill emergency classifications faster.")
+    st.subheader("🐾 Owner & Pet Profile")
+    st.write("Save your owner and pet details to auto-fill future symptom classifications.")
 
     prof = ss.profile or {}
     age_opts = ["young", "adult", "old"]
 
     with st.form("profile_form"):
-        st.subheader("Owner Information")
         o1, o2 = st.columns(2)
         with o1:
             owner_name = st.text_input("Owner Name", value=prof.get("owner_name", ""))
@@ -329,7 +339,6 @@ elif ss.page == "profile":
                 index=B.AREAS.index(prof["area"]) if prof.get("area") in B.AREAS else 0,
             )
 
-        st.subheader("Pet Information")
         p1, p2, p3 = st.columns(3)
         with p1:
             pet_name = st.text_input("Pet Name", value=prof.get("pet_name", ""))
@@ -361,7 +370,7 @@ elif ss.page == "profile":
             "notes": notes.strip(),
         }
         B.log("PROFILE", "profile_saved", pet=pet_name.strip() or species, species=species, area=area)
-        st.success("✅ Owner & Pet Profile saved! It will automatically pre-fill **Classify**.")
+        st.success("✅ Profile saved! It will automatically pre-fill **Classify**.")
 
     if clear_btn:
         ss.profile = None
@@ -369,7 +378,6 @@ elif ss.page == "profile":
 
     if ss.profile:
         st.divider()
-        st.subheader("Active Profile Summary")
         p = ss.profile
         c1, c2, c3 = st.columns(3)
         c1.metric("Pet", f"{p['pet_name'] or 'Unnamed'} ({p['species'].title()})")
@@ -381,7 +389,7 @@ elif ss.page == "profile":
 
 # ---------- PAGE 4: JEDDAH CLINICS ----------
 elif ss.page == "clinics":
-    st.header("🏥 Veterinary Clinics in Jeddah")
+    st.subheader("🏥 Veterinary Clinics in Jeddah")
     gps_widget("clinics")
 
     prof = ss.profile or {}
@@ -409,7 +417,7 @@ elif ss.page == "clinics":
 
 # ---------- PAGE 5: SYSTEM FEEDBACK ----------
 elif ss.page == "feedback":
-    st.header("💬 System & Triage Feedback")
+    st.subheader("💬 System & Triage Feedback")
     st.write("Share feedback on classification accuracy, ambulance tracking, or app usability to help improve VetCare Jeddah.")
 
     case_ids = ["General"] + list(B.CASES.keys())
@@ -422,10 +430,7 @@ elif ss.page == "feedback":
                 "Feedback Area",
                 ["Classification Accuracy", "Ambulance Dispatch & Tracking", "Jeddah Clinics & GPS", "App Design / New Feature"],
             )
-            outcome = st.selectbox(
-                "Evaluation",
-                ["Accurate & Helpful", "Urgency Too High", "Urgency Too Low", "Feature Suggestion"],
-            )
+            outcome = st.selectbox("Evaluation", FEEDBACK_OUTCOMES)
         with f2:
             rating = st.slider("Overall Rating (1 = Poor, 5 = Excellent)", 1, 5, 5)
             linked_case = st.selectbox("Related Case ID (optional)", case_ids, index=default_cid_idx)
@@ -445,7 +450,6 @@ elif ss.page == "feedback":
 
     if B.FEEDBACK:
         st.divider()
-        st.subheader("Submitted Feedback Summary")
         df_fb = pd.DataFrame(B.FEEDBACK)
         m1, m2, m3 = st.columns(3)
         m1.metric("Total Responses", len(df_fb))
@@ -456,19 +460,19 @@ elif ss.page == "feedback":
 
 # ---------- PAGE 6: MODEL & VET REVIEW ----------
 else:
-    st.header("📊 ML Model Insights & Vet Review")
+    st.subheader("📊 ML Model Insights & Vet Review")
     t1, t2, t3 = st.tabs(["🧠 ML Model & Dataset", "🩺 Vet Case Review", "📜 Audit & Feedback Log"])
 
     with t1:
         stats = B.dataset_summary()
-        st.subheader("Training Dataset (`animal_condition_merged.csv`)")
+        st.write("**Training Dataset (`animal_condition_merged.csv`)**")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Unique Profiles", stats["unique_symptom_profiles"])
         m2.metric("Emergency Cases", stats["emergency_profiles"])
         m3.metric("Non-Emergency", stats["non_emergency_profiles"])
         m4.metric("Symptom Features", stats["tracked_symptoms"])
 
-        st.subheader("Top Predictive Symptoms (Random Forest Feature Importance)")
+        st.write("**Top Predictive Symptoms (Random Forest Feature Importance)**")
         st.bar_chart(B.top_predictive_symptoms(10))
         st.caption(
             "Model: 300-tree Random Forest (`class_weight='balanced_subsample'`, decision threshold = 0.30) "
@@ -512,12 +516,12 @@ else:
 
     with t3:
         if B.FEEDBACK:
-            st.subheader("User Feedback Log")
+            st.write("**User Feedback Log**")
             df_f = pd.DataFrame(B.FEEDBACK)
             st.dataframe(df_f, hide_index=True, use_container_width=True)
             st.download_button("Download Feedback CSV", df_f.to_csv(index=False), "vetcare_feedback.csv", "text/csv")
 
-        st.subheader("System Audit Log")
+        st.write("**System Audit Log**")
         if B.AUDIT:
             d = pd.DataFrame(B.AUDIT)
             st.dataframe(d, hide_index=True, use_container_width=True)
