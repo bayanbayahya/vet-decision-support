@@ -246,7 +246,245 @@ JEDDAH_DISTRICTS = {
 AREAS = list(JEDDAH_DISTRICTS.keys())
 
 JEDDAH_UNITS = [
-    {"unit_id": "JED-AMB-01", "driver": "Capt. Tariq Al-Ghamdi",
+    {"unit_id": "JED-AMB-01", "driver": "Capt. Tariq Al-Ghamdi", "phone": "+966 50 112 3401", "base": "North Jeddah (Al Marwah)", "lat": 21.6150, "lon": 39.2010},
+    {"unit_id": "JED-AMB-02", "driver": "Capt. Faisal Al-Harbi", "phone": "+966 50 112 3402", "base": "Central Jeddah (Al Aziziyah)", "lat": 21.5424, "lon": 39.1980},
+    {"unit_id": "JED-AMB-03", "driver": "Capt. Omar Al-Zahrani", "phone": "+966 50 112 3403", "base": "South/East Jeddah (Al Naseem)", "lat": 21.5150, "lon": 39.2350},
+]
+
+CATEGORY = {
+    **{s: "small" for s in ["dog", "cat", "rabbit", "hamster", "fox", "snake", "turtle"]},
+    **{s: "large" for s in ["cow", "buffalo", "sheep", "goat", "horse", "pig", "donkey", "mule", "deer", "elk", "wapiti", "reindeer", "moose", "elephant"]},
+    **{s: "exotic" for s in ["chicken", "duck", "fowl", "bird", "lion", "tiger", "monkey", "wolf", "hyena", "mammal"]},
+}
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return round(2 * r * math.asin(math.sqrt(a)), 2)
+
+def google_maps_url(dest_lat, dest_lon, origin_lat=None, origin_lon=None):
+    if origin_lat is not None and origin_lon is not None:
+        return f"https://www.google.com/maps/dir/?api=1&origin={origin_lat},{origin_lon}&destination={dest_lat},{dest_lon}&travelmode=driving"
+    return f"https://www.google.com/maps/search/?api=1&query={dest_lat},{dest_lon}"
+
+def resolve_coordinates(area=None, lat=None, lon=None):
+    if lat is not None and lon is not None:
+        return float(lat), float(lon), f"Live GPS ({lat:.5f}, {lon:.5f})"
+    if area in JEDDAH_DISTRICTS:
+        d_lat, d_lon = JEDDAH_DISTRICTS[area]
+        return d_lat, d_lon, f"{area}, Jeddah"
+    d_lat, d_lon = JEDDAH_DISTRICTS["Al Aziziyah / Central Jeddah"]
+    return d_lat, d_lon, "Central Jeddah"
+
+def assign_nearest_unit(target_lat, target_lon):
+    best = None
+    for u in JEDDAH_UNITS:
+        dist = haversine_km(u["lat"], u["lon"], target_lat, target_lon)
+        if best is None or dist < best["distance_km"]:
+            eta = max(3, int(round((dist / 40.0) * 60 + 2)))
+            best = {
+                **u,
+                "start_lat": u["lat"],
+                "start_lon": u["lon"],
+                "curr_lat": u["lat"],
+                "curr_lon": u["lon"],
+                "distance_km": dist,
+                "remaining_km": dist,
+                "eta_min": eta,
+            }
+    return best
+
+def find_clinics(species, area=None, lat=None, lon=None, emergency_only=False):
+    cat = CATEGORY.get(species, "small")
+    u_lat, u_lon, _ = resolve_coordinates(area, lat, lon)
+    results = []
+
+    for c in JEDDAH_CLINICS:
+        if cat not in c["caps"] and cat != "large":
+            continue
+        if emergency_only and not c["emergency_24h"]:
+            continue
+
+        dist_km = haversine_km(u_lat, u_lon, c["lat"], c["lon"])
+        eta_min = max(4, int(round((dist_km / 35.0) * 60 + 3)))
+        results.append({
+            "distance_km": dist_km,
+            "eta_min": eta_min,
+            "name": c["name"],
+            "district": c["district"],
+            "address": c["address"],
+            "emergency_24h": c["emergency_24h"],
+            "phone": c["phone"],
+            "services": c["services"],
+            "rating": c["rating"],
+            "lat": c["lat"],
+            "lon": c["lon"],
+            "maps_url": google_maps_url(c["lat"], c["lon"], u_lat, u_lon),
+        })
+
+    if not results and emergency_only:
+        return find_clinics(species, area=area, lat=lat, lon=lon, emergency_only=False)
+
+    results.sort(key=lambda x: (not x["emergency_24h"] if emergency_only else False, x["distance_km"]))
+    return results
+
+# ---------- 6) Session Store, Profile & Closed-Loop Feedback ----------
+AUDIT, CASES, FEEDBACK = [], {}, []
+
+def log(case_id, event, **kw):
+    AUDIT.append({"time": dt.datetime.now().isoformat(timespec="seconds"), "case_id": case_id, "event": event, **kw})
+
+def submit_feedback(rating, category, outcome, comment="", case_id=None):
+    entry = {
+        "feedback_id": "FB-" + uuid.uuid4().hex[:6].upper(),
+        "time": dt.datetime.now().isoformat(timespec="seconds"),
+        "case_id": case_id or "General",
+        "rating": int(rating),
+        "category": category,
+        "outcome": outcome,
+        "comment": (comment or "").strip(),
+    }
+    FEEDBACK.append(entry)
+    log(case_id or "SYSTEM", "user_feedback", rating=rating, category=category, outcome=outcome)
+    return entry
+
+def draft_priority(urgent, risk):
+    if urgent:
+        return "Critical"
+    if risk["label"] == "Dangerous":
+        return "High" if (risk["p"] or 0) >= 0.7 else "Medium"
+    if risk["label"] == "Not dangerous":
+        return "Low"
+    return "Unknown"
+
+def assess(species, picked, temp, age, area, phone="", pet_name="", owner_name="", case_id=None, lat=None, lon=None):
+    species = FIX.get(norm(species), norm(species))
+    syms = sorted({SYN.get(norm(s), norm(s)) for s in (picked or [])} - EMPTY)
+    urgent = safety_check(species, syms, temp)
+    risk = risk_assessment(syms)
+    pri = draft_priority(urgent, risk)
+
+    if urgent or risk["label"] == "Dangerous":
+        level = "EMERGENCY"
+    elif risk["label"] == "Not dangerous":
+        level = "POSSIBLY NOT AN EMERGENCY"
+    else:
+        level = "UNAVAILABLE"
+
+    u_lat, u_lon, loc_label = resolve_coordinates(area, lat, lon)
+    new = case_id is None
+    cid = case_id or "VET-" + uuid.uuid4().hex[:8].upper()
+    ver = (CASES[cid]["version"] + 1) if cid in CASES else 1
+
+    rec = dict(
+        case_id=cid,
+        version=ver,
+        time=dt.datetime.now().isoformat(timespec="seconds"),
+        species=species,
+        pet_name=pet_name,
+        owner_name=owner_name,
+        symptoms=syms,
+        drivers=risk["drivers"],
+        temp=temp,
+        age=age,
+        area=area,
+        lat=u_lat,
+        lon=u_lon,
+        location_label=loc_label,
+        gps_used=(lat is not None and lon is not None),
+        urgent_reasons=urgent,
+        p_dangerous=risk["p"],
+        level=level,
+        draft_priority=pri,
+        vet_priority=CASES.get(cid, {}).get("vet_priority"),
+        vet_notes=CASES.get(cid, {}).get("vet_notes", ""),
+        contact_given=bool(phone),
+        phone_kept_local=phone,
+        system=VERSION,
+        ambulance_called=CASES.get(cid, {}).get("ambulance_called", False),
+        dispatch_unit=CASES.get(cid, {}).get("dispatch_unit") or assign_nearest_unit(u_lat, u_lon),
+        dispatch_status=CASES.get(cid, {}).get("dispatch_status", "Standby"),
+        dispatch_progress=CASES.get(cid, {}).get("dispatch_progress", 0.0),
+        guidance=retrieve_guidance(syms),
+        clinics=find_clinics(species, area=area, lat=lat, lon=lon, emergency_only=(level == "EMERGENCY")),
+    )
+    CASES[cid] = rec
+    log(cid, "classified" if new else "reclassified", version=ver, level=level, priority=pri, location=loc_label)
+    return rec
+
+def call_ambulance(case_id):
+    if case_id not in CASES:
+        return None
+    c = CASES[case_id]
+    c["ambulance_called"] = True
+    c["dispatch_status"] = "Dispatching"
+    c["dispatch_progress"] = 0.20
+    u = c["dispatch_unit"]
+    u["curr_lat"] = round(u["start_lat"] + (c["lat"] - u["start_lat"]) * 0.20, 6)
+    u["curr_lon"] = round(u["start_lon"] + (c["lon"] - u["start_lon"]) * 0.20, 6)
+    rem_km = haversine_km(u["curr_lat"], u["curr_lon"], c["lat"], c["lon"])
+    u["remaining_km"] = rem_km
+    u["eta_min"] = max(2, int(round((rem_km / 40.0) * 60 + 1)))
+    log(case_id, "ambulance_called", unit=u["unit_id"], remaining_km=rem_km, eta_min=u["eta_min"])
+    return c
+
+def update_ambulance_stage(case_id, stage):
+    if case_id not in CASES:
+        return None
+    c = CASES[case_id]
+    u = c["dispatch_unit"]
+    prog_map = {"Dispatching": 0.20, "En Route": 0.65, "Arrived": 1.0}
+    prog = prog_map.get(stage, 0.20)
+    c["dispatch_status"] = stage
+    c["dispatch_progress"] = prog
+    u["curr_lat"] = round(u["start_lat"] + (c["lat"] - u["start_lat"]) * prog, 6)
+    u["curr_lon"] = round(u["start_lon"] + (c["lon"] - u["start_lon"]) * prog, 6)
+    rem_km = 0.0 if stage == "Arrived" else haversine_km(u["curr_lat"], u["curr_lon"], c["lat"], c["lon"])
+    u["remaining_km"] = rem_km
+    u["eta_min"] = 0 if rem_km == 0 else max(1, int(round((rem_km / 40.0) * 60 + 1)))
+    log(case_id, "ambulance_tracking_update", stage=stage, remaining_km=rem_km, eta_min=u["eta_min"])
+    return c
+
+def explain(rec):
+    s = ", ".join(rec["symptoms"]) or "none selected"
+    pet_tag = f" for **{rec['pet_name']}**" if rec.get("pet_name") else ""
+    if rec["level"] == "EMERGENCY":
+        if rec["urgent_reasons"]:
+            why = "; ".join(rec["urgent_reasons"])
+        else:
+            why = f"the Random Forest classifier predicts a {rec['p_dangerous']:.0%} emergency risk"
+        return f"**Selected symptoms{pet_tag}:** {s}. Classified as **EMERGENCY ({rec['draft_priority']})** because {why}."
+    if rec["level"] == "POSSIBLY NOT AN EMERGENCY":
+        return f"**Selected symptoms{pet_tag}:** {s}. No critical red-flag signs were found and predicted emergency risk is low (**{rec['p_dangerous']:.0%}**). Monitor closely and consult a vet if signs worsen."
+    return "Please select at least one symptom from the list to classify the animal's condition."
+
+def vet_review(case_id, priority, notes, vet_name="vet"):
+    if case_id not in CASES:
+        return "Unknown case ID."
+    c = CASES[case_id]
+    c["version"] += 1
+    c["vet_priority"] = priority
+    c["vet_notes"] = notes
+    log(case_id, "vet_review", version=c["version"], priority=priority, by=vet_name)
+    return f"Saved review for {case_id} (v{c['version']})."
+
+def dataset_summary():
+    return {
+        "total_raw_rows": len(raw),
+        "unique_symptom_profiles": len(df),
+        "emergency_profiles": int(df["emergency"].sum()),
+        "non_emergency_profiles": int((df["emergency"] == 0).sum()),
+        "tracked_symptoms": len(keep),
+        "species_supported": len(SPECIES),
+    }
+
+def top_predictive_symptoms(n=10):
+    items = sorted(FEAT_IMP.items(), key=lambda x: x[1], reverse=True)[:n]
+    return pd.DataFrame(items, columns=["Symptom", "Importance"]).set_index("Symptom")
+
 
 
 
