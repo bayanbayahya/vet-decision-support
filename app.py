@@ -11,7 +11,7 @@ st.markdown("""<style>
 .big{border-radius:14px;padding:1.15rem 1.35rem;margin:.7rem 0;border-left:10px solid var(--c);background:var(--b)}
 .big .t{font-size:1.55rem;font-weight:800;color:var(--c)} .big .s{font-size:1rem;color:#1e293b;margin-top:.3rem}
 .clinic-card{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid #2563eb;border-radius:12px;padding:0.95rem 1.15rem;margin-bottom:0.75rem}
-.unit-card{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:12px;padding:0.9rem 1.15rem;margin:0.7rem 0;color:#7f1d1d}
+.track-card{background:#fef2f2;border:1.5px solid #fca5a5;border-left:6px solid #dc2626;border-radius:12px;padding:1rem 1.2rem;margin:0.8rem 0}
 .chip{display:inline-block;background:#e0e7ff;color:#1e3a8a;padding:3px 10px;border-radius:999px;font-size:0.85rem;font-weight:600;margin:2px 4px 2px 0}
 .stButton>button{border-radius:10px;font-weight:600}
 </style>""", unsafe_allow_html=True)
@@ -26,23 +26,10 @@ ss.setdefault("gps_acc", None)
 def go(p):
     ss.page = p
 
-EMERG = {
-    "Select quick preset (or describe below)": "",
-    "Difficulty breathing": "struggling to breathe",
-    "Seizure / fits": "had a seizure",
-    "Heavy bleeding": "heavy bleeding",
-    "Collapsed / cannot stand": "collapsed cannot stand",
-    "Suspected poisoning": "possible poison",
-    "Vomiting or diarrhea": "vomiting and diarrhea",
-    "Skin itching / rash": "itching scratching skin rashes",
-    "Eye discharge / watery eye": "watery eye eye discharge",
-    "Loss of appetite / tired": "loss of appetite tiredness",
-}
-
 LEVEL = {
-    "EMERGENCY": ("#b91c1c", "#fef2f2", "🚨 EMERGENCY CONDITION", "Immediate veterinary care in Jeddah is recommended."),
+    "EMERGENCY": ("#b91c1c", "#fef2f2", "🚨 CRITICAL / EMERGENCY CONDITION", "Immediate veterinary care or ambulance dispatch in Jeddah is recommended."),
     "POSSIBLY NOT AN EMERGENCY": ("#15803d", "#f0fdf4", "✅ NON-EMERGENCY CONDITION", "Low predicted risk. Monitor closely and visit a clinic if signs worsen."),
-    "UNAVAILABLE": ("#475569", "#f1f5f9", "❓ INSUFFICIENT SYMPTOMS", "Add more symptoms from the list or consult a veterinarian."),
+    "UNAVAILABLE": ("#475569", "#f1f5f9", "❓ NO SYMPTOMS SELECTED", "Please select at least one symptom to classify the condition."),
 }
 
 st.markdown(
@@ -103,6 +90,50 @@ def render_clinic_card(c):
     """, unsafe_allow_html=True)
     st.link_button(f"🗺️ Open Directions to {c['name']}", c["maps_url"], use_container_width=True)
 
+def render_ambulance_tracking(r):
+    u = r["dispatch_unit"]
+    st.markdown(f"""
+    <div class='track-card'>
+        <div style='display:flex;justify-content:space-between;align-items:center;'>
+            <strong style='font-size:1.15rem;color:#991b1b;'>🚑 Live Ambulance Tracking — {u['unit_id']}</strong>
+            <span style='background:#dc2626;color:#fff;padding:3px 10px;border-radius:999px;font-size:0.85rem;font-weight:700;'>{r['dispatch_status']}</span>
+        </div>
+        <div style='color:#1e293b;font-size:0.95rem;margin-top:6px;'>
+            👤 <strong>Driver:</strong> {u['driver']} · 📞 <strong>Phone:</strong> {u['phone']}<br>
+            📍 <strong>Dispatch Base:</strong> {u['base']}
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Status", r["dispatch_status"])
+    m2.metric("Remaining Distance", f"{u['remaining_km']} km")
+    m3.metric("Estimated Arrival (ETA)", f"{u['eta_min']} min" if u["eta_min"] > 0 else "Arrived")
+
+    st.progress(float(r.get("dispatch_progress", 0.2)), text=f"Ambulance Route Progress ({int(r.get('dispatch_progress', 0.2)*100)}%)")
+
+    stages = ["Dispatching", "En Route", "Arrived"]
+    cur_idx = stages.index(r["dispatch_status"]) if r["dispatch_status"] in stages else 0
+    c_stage, c_btn = st.columns([2, 1])
+    with c_stage:
+        next_stage = st.selectbox("Update Live Dispatch Stage", stages, index=cur_idx, key=f"stage_{r['case_id']}")
+    with c_btn:
+        st.write("")
+        st.write("")
+        if st.button("Refresh Tracking", key=f"upd_{r['case_id']}", use_container_width=True):
+            B.update_ambulance_stage(r["case_id"], next_stage)
+            st.rerun()
+
+    track_pts = [
+        {"lat": r["lat"], "lon": r["lon"]},
+        {"lat": u["curr_lat"], "lon": u["curr_lon"]},
+    ]
+    st.caption(f"🗺️ Live Map: Patient Location (`{r['lat']:.4f}, {r['lon']:.4f}`) & Ambulance {u['unit_id']} (`{u['curr_lat']:.4f}, {u['curr_lon']:.4f}`)")
+    st.map(pd.DataFrame(track_pts), zoom=12)
+
+    nav_url = B.google_maps_url(r["lat"], r["lon"], u["curr_lat"], u["curr_lon"])
+    st.link_button("🧭 Open Live Ambulance Route in Google Maps", nav_url, use_container_width=True)
+
 def result_view(r):
     col, bg, title, sub = LEVEL[r["level"]]
     st.markdown(
@@ -114,7 +145,7 @@ def result_view(r):
     m1, m2, m3 = st.columns(3)
     m1.metric("Triage Priority", r["vet_priority"] or r["draft_priority"])
     m2.metric("ML Emergency Risk", f"{r['p_dangerous']:.0%}" if r["p_dangerous"] is not None else "N/A")
-    m3.metric("Matched Symptoms", len(r["symptoms"]))
+    m3.metric("Selected Symptoms", len(r["symptoms"]))
 
     if r["p_dangerous"] is not None:
         st.progress(min(max(float(r["p_dangerous"]), 0.0), 1.0), text=f"Random Forest Emergency Probability: {r['p_dangerous']:.1%}")
@@ -128,15 +159,17 @@ def result_view(r):
     for reason in r["urgent_reasons"]:
         st.error(f"⚠️ {reason}")
 
-    if r["dispatch_unit"]:
-        u = r["dispatch_unit"]
-        st.markdown(f"""
-        <div class='unit-card'>
-            <strong>🚑 Nearest Jeddah Emergency Response Unit: {u['unit_id']}</strong><br>
-            👤 Driver: {u['driver']} · 📞 {u['phone']}<br>
-            📍 Base: {u['base']} · 🚗 Distance: <strong>{u['distance_km']} km</strong> (~{u['eta_min']} min)
-        </div>
-        """, unsafe_allow_html=True)
+    # Critical / Emergency Case -> Call an Ambulance -> Live Ambulance Tracking
+    if r["level"] == "EMERGENCY":
+        st.divider()
+        if not r.get("ambulance_called"):
+            st.warning("🚨 **Critical / Emergency Case Detected** — Dispatch the nearest Jeddah veterinary ambulance immediately.")
+            if st.button("🚑 Call an Ambulance", key=f"call_amb_{r['case_id']}", type="primary", use_container_width=True):
+                B.call_ambulance(r["case_id"])
+                st.rerun()
+        else:
+            render_ambulance_tracking(r)
+        st.divider()
 
     st.subheader("🩹 Immediate Guidance")
     if r["guidance"]:
@@ -151,18 +184,12 @@ def result_view(r):
         pts = [{"lat": r["lat"], "lon": r["lon"]}] + [{"lat": c["lat"], "lon": c["lon"]} for c in r["clinics"][:3]]
         st.map(pd.DataFrame(pts), zoom=11)
 
-    with st.expander("📋 Case Details & Follow-Up Questions"):
-        st.write(f"**Case ID:** `{r['case_id']}` (v{r['version']}) · **Species:** {r['species'].title()} · **Location:** {r['location_label']}")
-        st.write("**Questions a veterinarian may ask:**")
-        for q in r["questions"]:
-            st.write(f"- {q}")
-
 # ---------- PAGE 1: HOME ----------
 if ss.page == "home":
     st.markdown("### Instant AI Triage & Veterinary Decision Support")
     st.write(
-        "Enter an animal's species and observed symptoms to classify whether the condition is an **Emergency** "
-        "or **Non-Emergency**, receive first-aid guidance, and locate the nearest veterinary clinic in **Jeddah**."
+        "Select an animal's species and observed symptoms to classify whether the condition is a **Critical / Emergency** "
+        "or **Non-Emergency** case, call a Jeddah emergency ambulance if critical, and view the nearest veterinary clinics."
     )
     st.button("🚨  CLASSIFY ANIMAL CONDITION NOW", on_click=go, args=("report",), type="primary", use_container_width=True)
 
@@ -173,7 +200,7 @@ if ss.page == "home":
     st.divider()
     col_a, col_b, col_c = st.columns(3)
     col_a.info("**1. Hybrid Triage**\nCombines red-flag clinical rules with a 300-tree Random Forest model.")
-    col_b.info("**2. First-Aid Guidance**\nMatches symptoms to immediate care steps via TF-IDF similarity.")
+    col_b.info("**2. Ambulance Dispatch**\nOne-click ambulance dispatch and live tracking for critical cases.")
     col_c.info("**3. Jeddah GPS Routing**\nRanks verified Jeddah clinics by real distance and driving ETA.")
 
     if ss.case in B.CASES:
@@ -198,24 +225,18 @@ elif ss.page == "report":
                 B.SPECIES,
                 index=B.SPECIES.index(prev["species"]) if prev else B.SPECIES.index("dog"),
             )
+            age = st.selectbox("Age Group", ["young", "adult", "old"], index=1)
+        with c2:
             area = st.selectbox(
                 "Jeddah District (if GPS is off)",
                 B.AREAS,
                 index=B.AREAS.index(prev["area"]) if prev and prev["area"] in B.AREAS else 0,
             )
-        with c2:
-            kind = st.selectbox("Quick Symptom Preset", list(EMERG))
-            age = st.selectbox("Age Group", ["young", "adult", "old"], index=1)
-
-        text = st.text_area(
-            "Describe Symptoms in Your Own Words",
-            placeholder="e.g., vomiting, diarrhea, loss of appetite since this morning",
-            height=90,
-        )
-        picked = st.multiselect("Or Select Clinical Symptoms Directly", sorted(B.keep))
-
-        with st.expander("Optional Temperature & Contact"):
             temp = st.number_input("Body Temperature in °F (0 = unknown)", 0.0, 115.0, 0.0, step=0.1)
+
+        picked = st.multiselect("Select Symptoms", sorted(B.keep))
+
+        with st.expander("Optional Owner Contact"):
             phone = st.text_input("Owner Phone (kept in session memory only)")
 
         ok = st.form_submit_button("🔍 Classify Condition", type="primary", use_container_width=True)
@@ -223,7 +244,6 @@ elif ss.page == "report":
     if ok:
         r = B.assess(
             species,
-            EMERG[kind] + " " + text,
             picked,
             temp or None,
             age,
@@ -296,7 +316,7 @@ else:
                     Case=x["case_id"],
                     Animal=x["species"].title(),
                     Classification=x["level"],
-                    Risk=f"{x['p_dangerous']:.0%}" if x["p_dangerous"] is not None else "N/A",
+                    Ambulance=f"{x['dispatch_unit']['unit_id']} ({x['dispatch_status']})" if x.get("ambulance_called") else "Not Requested",
                     Priority=x["vet_priority"] or x["draft_priority"],
                     Status="Confirmed" if x["vet_priority"] else "Pending Vet",
                     Symptoms=", ".join(x["symptoms"]),
