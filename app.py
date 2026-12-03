@@ -5,13 +5,14 @@ import backend as B
 
 st.set_page_config(page_title="VetCare Jeddah — Animal Condition Classifier", page_icon="🐾", layout="centered")
 st.markdown("""<style>
-.block-container{max-width:900px;padding-top:1rem}
-.hero{text-align:center;padding:1.5rem 1.2rem;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;border-radius:16px;margin-bottom:1.1rem;box-shadow:0 4px 14px rgba(29,78,216,0.18)}
-.hero h1{color:#fff;margin:.2rem 0;font-size:1.95rem;font-weight:800} .hero p{margin:0;opacity:.92;font-size:1.02rem}
+.block-container{max-width:920px;padding-top:1rem}
+.hero{text-align:center;padding:1.45rem 1.2rem;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;border-radius:16px;margin-bottom:1.1rem;box-shadow:0 4px 14px rgba(29,78,216,0.18)}
+.hero h1{color:#fff;margin:.2rem 0;font-size:1.9rem;font-weight:800} .hero p{margin:0;opacity:.92;font-size:1rem}
 .big{border-radius:14px;padding:1.15rem 1.35rem;margin:.7rem 0;border-left:10px solid var(--c);background:var(--b)}
 .big .t{font-size:1.55rem;font-weight:800;color:var(--c)} .big .s{font-size:1rem;color:#1e293b;margin-top:.3rem}
 .clinic-card{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid #2563eb;border-radius:12px;padding:0.95rem 1.15rem;margin-bottom:0.75rem}
 .track-card{background:#fef2f2;border:1.5px solid #fca5a5;border-left:6px solid #dc2626;border-radius:12px;padding:1rem 1.2rem;margin:0.8rem 0}
+.profile-banner{background:#eff6ff;border:1px solid #bfdbfe;border-left:5px solid #1d4ed8;border-radius:10px;padding:0.75rem 1rem;margin-bottom:0.8rem}
 .chip{display:inline-block;background:#e0e7ff;color:#1e3a8a;padding:3px 10px;border-radius:999px;font-size:0.85rem;font-weight:600;margin:2px 4px 2px 0}
 .stButton>button{border-radius:10px;font-weight:600}
 </style>""", unsafe_allow_html=True)
@@ -22,6 +23,7 @@ ss.setdefault("case", None)
 ss.setdefault("gps_lat", None)
 ss.setdefault("gps_lon", None)
 ss.setdefault("gps_acc", None)
+ss.setdefault("profile", None)
 
 def go(p):
     ss.page = p
@@ -41,8 +43,10 @@ st.markdown(
 
 nav_items = [
     ("home", "🏠 Home"),
-    ("report", "🚨 Classify Case"),
-    ("clinics", "🏥 Jeddah Clinics"),
+    ("report", "🚨 Classify"),
+    ("profile", "🐾 Pet Profile"),
+    ("clinics", "🏥 Clinics"),
+    ("feedback", "💬 Feedback"),
     ("vet", "📊 Model & Vet"),
 ]
 nav = st.columns(len(nav_items))
@@ -184,6 +188,20 @@ def result_view(r):
         pts = [{"lat": r["lat"], "lon": r["lon"]}] + [{"lat": c["lat"], "lon": c["lon"]} for c in r["clinics"][:3]]
         st.map(pd.DataFrame(pts), zoom=11)
 
+    # Inline Feedback Section for Closed-Loop Improvement
+    st.divider()
+    with st.expander("💬 Rate This Triage & Help Enhance the App"):
+        with st.form(f"quick_fb_{r['case_id']}"):
+            f1, f2 = st.columns(2)
+            with f1:
+                outcome = st.selectbox("Triage Result Accuracy", ["Accurate & Helpful", "Urgency Too High", "Urgency Too Low"])
+            with f2:
+                rating = st.slider("Experience Rating (1–5)", 1, 5, 5)
+            note = st.text_input("Suggestions to improve classification or ambulance routing (optional)")
+            if st.form_submit_button("Submit Feedback", use_container_width=True):
+                B.submit_feedback(rating, "Case Triage", outcome, note, case_id=r["case_id"])
+                st.success("✅ Thank you! Your feedback has been logged to improve the system.")
+
 # ---------- PAGE 1: HOME ----------
 if ss.page == "home":
     st.markdown("### Instant AI Triage & Veterinary Decision Support")
@@ -193,15 +211,16 @@ if ss.page == "home":
     )
     st.button("🚨  CLASSIFY ANIMAL CONDITION NOW", on_click=go, args=("report",), type="primary", use_container_width=True)
 
-    c1, c2 = st.columns(2)
-    c1.button("🏥 Browse Jeddah Clinics", on_click=go, args=("clinics",), use_container_width=True)
-    c2.button("📊 View ML Model & Vet Queue", on_click=go, args=("vet",), use_container_width=True)
+    c1, c2, c3 = st.columns(3)
+    c1.button("🐾 Owner & Pet Profile", on_click=go, args=("profile",), use_container_width=True)
+    c2.button("🏥 Jeddah Clinics", on_click=go, args=("clinics",), use_container_width=True)
+    c3.button("💬 App Feedback", on_click=go, args=("feedback",), use_container_width=True)
 
     st.divider()
     col_a, col_b, col_c = st.columns(3)
     col_a.info("**1. Hybrid Triage**\nCombines red-flag clinical rules with a 300-tree Random Forest model.")
     col_b.info("**2. Ambulance Dispatch**\nOne-click ambulance dispatch and live tracking for critical cases.")
-    col_c.info("**3. Jeddah GPS Routing**\nRanks verified Jeddah clinics by real distance and driving ETA.")
+    col_c.info("**3. Closed-Loop Learning**\nPet profiles, vet review, and owner feedback enhance accuracy.")
 
     if ss.case in B.CASES:
         st.divider()
@@ -214,8 +233,36 @@ if ss.page == "home":
 elif ss.page == "report":
     st.header("🚨 Classify Animal Condition")
     prev = B.CASES.get(ss.case)
+    prof = ss.profile
+
+    if prof:
+        p_col1, p_col2 = st.columns([3, 1])
+        with p_col1:
+            st.markdown(
+                f"<div class='profile-banner'>🐾 <strong>Saved Pet Profile Active:</strong> "
+                f"{prof['pet_name'] or 'Pet'} ({prof['species'].title()}, {prof['age']}) · "
+                f"Owner: {prof['owner_name'] or 'N/A'} ({prof['area']})</div>",
+                unsafe_allow_html=True,
+            )
+        with p_col2:
+            st.button("Edit Profile", on_click=go, args=("profile",), use_container_width=True)
 
     gps_widget("report")
+
+    default_species = (
+        prev["species"] if prev else (prof["species"] if prof else "dog")
+    )
+    default_age = (
+        prev["age"] if prev else (prof["age"] if prof else "adult")
+    )
+    default_area = (
+        prev["area"] if prev and prev["area"] in B.AREAS
+        else (prof["area"] if prof and prof["area"] in B.AREAS else B.AREAS[0])
+    )
+    default_phone = (
+        prev["phone_kept_local"] if prev else (prof["phone"] if prof else "")
+    )
+    age_opts = ["young", "adult", "old"]
 
     with st.form("classify_form"):
         c1, c2 = st.columns(2)
@@ -223,21 +270,21 @@ elif ss.page == "report":
             species = st.selectbox(
                 "Animal Species",
                 B.SPECIES,
-                index=B.SPECIES.index(prev["species"]) if prev else B.SPECIES.index("dog"),
+                index=B.SPECIES.index(default_species) if default_species in B.SPECIES else B.SPECIES.index("dog"),
             )
-            age = st.selectbox("Age Group", ["young", "adult", "old"], index=1)
+            age = st.selectbox("Age Group", age_opts, index=age_opts.index(default_age) if default_age in age_opts else 1)
         with c2:
             area = st.selectbox(
                 "Jeddah District (if GPS is off)",
                 B.AREAS,
-                index=B.AREAS.index(prev["area"]) if prev and prev["area"] in B.AREAS else 0,
+                index=B.AREAS.index(default_area),
             )
             temp = st.number_input("Body Temperature in °F (0 = unknown)", 0.0, 115.0, 0.0, step=0.1)
 
         picked = st.multiselect("Select Symptoms", sorted(B.keep))
 
         with st.expander("Optional Owner Contact"):
-            phone = st.text_input("Owner Phone (kept in session memory only)")
+            phone = st.text_input("Owner Phone (kept in session memory only)", value=default_phone)
 
         ok = st.form_submit_button("🔍 Classify Condition", type="primary", use_container_width=True)
 
@@ -249,7 +296,9 @@ elif ss.page == "report":
             age,
             area,
             phone,
-            prev["case_id"] if prev else None,
+            pet_name=prof["pet_name"] if prof else "",
+            owner_name=prof["owner_name"] if prof else "",
+            case_id=prev["case_id"] if prev else None,
             lat=ss.gps_lat,
             lon=ss.gps_lon,
         )
@@ -259,16 +308,90 @@ elif ss.page == "report":
         result_view(B.CASES[ss.case])
         st.button("🔄 Start New Classification", on_click=lambda: ss.update(case=None))
 
-# ---------- PAGE 3: JEDDAH CLINICS ----------
+# ---------- PAGE 3: OWNER & PET PROFILE ----------
+elif ss.page == "profile":
+    st.header("🐾 Owner & Pet Profile")
+    st.write("Save your owner and pet details in session memory to auto-fill emergency classifications faster.")
+
+    prof = ss.profile or {}
+    age_opts = ["young", "adult", "old"]
+
+    with st.form("profile_form"):
+        st.subheader("Owner Information")
+        o1, o2 = st.columns(2)
+        with o1:
+            owner_name = st.text_input("Owner Name", value=prof.get("owner_name", ""))
+            phone = st.text_input("Phone Number", value=prof.get("phone", ""), placeholder="+966 5X XXX XXXX")
+        with o2:
+            area = st.selectbox(
+                "Default Jeddah District",
+                B.AREAS,
+                index=B.AREAS.index(prof["area"]) if prof.get("area") in B.AREAS else 0,
+            )
+
+        st.subheader("Pet Information")
+        p1, p2, p3 = st.columns(3)
+        with p1:
+            pet_name = st.text_input("Pet Name", value=prof.get("pet_name", ""))
+        with p2:
+            cur_sp = prof.get("species", "dog")
+            species = st.selectbox(
+                "Species",
+                B.SPECIES,
+                index=B.SPECIES.index(cur_sp) if cur_sp in B.SPECIES else B.SPECIES.index("dog"),
+            )
+        with p3:
+            cur_age = prof.get("age", "adult")
+            age = st.selectbox("Age Group", age_opts, index=age_opts.index(cur_age) if cur_age in age_opts else 1)
+
+        notes = st.text_area("Medical Notes / Allergies (optional)", value=prof.get("notes", ""))
+
+        s1, s2 = st.columns(2)
+        save_btn = s1.form_submit_button("💾 Save Profile", type="primary", use_container_width=True)
+        clear_btn = s2.form_submit_button("🗑️ Clear Profile", use_container_width=True)
+
+    if save_btn:
+        ss.profile = {
+            "owner_name": owner_name.strip(),
+            "phone": phone.strip(),
+            "area": area,
+            "pet_name": pet_name.strip(),
+            "species": species,
+            "age": age,
+            "notes": notes.strip(),
+        }
+        B.log("PROFILE", "profile_saved", pet=pet_name.strip() or species, species=species, area=area)
+        st.success("✅ Owner & Pet Profile saved! It will automatically pre-fill **Classify**.")
+
+    if clear_btn:
+        ss.profile = None
+        st.info("Profile cleared.")
+
+    if ss.profile:
+        st.divider()
+        st.subheader("Active Profile Summary")
+        p = ss.profile
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Pet", f"{p['pet_name'] or 'Unnamed'} ({p['species'].title()})")
+        c2.metric("Owner", p["owner_name"] or "Not set")
+        c3.metric("District", p["area"].split("(")[0].strip())
+        if p.get("notes"):
+            st.info(f"**Medical Notes:** {p['notes']}")
+        st.button("🚨 Classify Symptoms for This Pet", on_click=go, args=("report",), type="primary", use_container_width=True)
+
+# ---------- PAGE 4: JEDDAH CLINICS ----------
 elif ss.page == "clinics":
     st.header("🏥 Veterinary Clinics in Jeddah")
     gps_widget("clinics")
 
+    prof = ss.profile or {}
     c1, c2, c3 = st.columns([1.2, 1.5, 1])
     with c1:
-        sp = st.selectbox("Animal Species", B.SPECIES, index=B.SPECIES.index("dog"))
+        cur_sp = prof.get("species", "dog")
+        sp = st.selectbox("Animal Species", B.SPECIES, index=B.SPECIES.index(cur_sp) if cur_sp in B.SPECIES else B.SPECIES.index("dog"))
     with c2:
-        ar = st.selectbox("Jeddah District", B.AREAS)
+        cur_ar = prof.get("area", B.AREAS[0])
+        ar = st.selectbox("Jeddah District", B.AREAS, index=B.AREAS.index(cur_ar) if cur_ar in B.AREAS else 0)
     with c3:
         emerg_only = st.checkbox("24/7 Emergency only", value=False)
 
@@ -284,10 +407,57 @@ elif ss.page == "clinics":
     else:
         st.info("No matching clinic found. Please call a veterinarian directly.")
 
-# ---------- PAGE 4: MODEL & VET REVIEW ----------
+# ---------- PAGE 5: SYSTEM FEEDBACK ----------
+elif ss.page == "feedback":
+    st.header("💬 System & Triage Feedback")
+    st.write("Share feedback on classification accuracy, ambulance tracking, or app usability to help improve VetCare Jeddah.")
+
+    case_ids = ["General"] + list(B.CASES.keys())
+    default_cid_idx = case_ids.index(ss.case) if ss.case in case_ids else 0
+
+    with st.form("feedback_form"):
+        f1, f2 = st.columns(2)
+        with f1:
+            category = st.selectbox(
+                "Feedback Area",
+                ["Classification Accuracy", "Ambulance Dispatch & Tracking", "Jeddah Clinics & GPS", "App Design / New Feature"],
+            )
+            outcome = st.selectbox(
+                "Evaluation",
+                ["Accurate & Helpful", "Urgency Too High", "Urgency Too Low", "Feature Suggestion"],
+            )
+        with f2:
+            rating = st.slider("Overall Rating (1 = Poor, 5 = Excellent)", 1, 5, 5)
+            linked_case = st.selectbox("Related Case ID (optional)", case_ids, index=default_cid_idx)
+
+        comment = st.text_area("Your Feedback / Improvement Suggestions", placeholder="Tell us what worked well or what should be improved...")
+        submitted = st.form_submit_button("📩 Submit Feedback", type="primary", use_container_width=True)
+
+    if submitted:
+        fb = B.submit_feedback(
+            rating=rating,
+            category=category,
+            outcome=outcome,
+            comment=comment,
+            case_id=None if linked_case == "General" else linked_case,
+        )
+        st.success(f"✅ Feedback recorded (`{fb['feedback_id']}`). Thank you for helping enhance the system!")
+
+    if B.FEEDBACK:
+        st.divider()
+        st.subheader("Submitted Feedback Summary")
+        df_fb = pd.DataFrame(B.FEEDBACK)
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Total Responses", len(df_fb))
+        m2.metric("Average Rating", f"{df_fb['rating'].mean():.1f} / 5")
+        acc_rate = (df_fb["outcome"] == "Accurate & Helpful").mean() * 100
+        m3.metric("Helpful / Accurate", f"{acc_rate:.0f}%")
+        st.dataframe(df_fb, hide_index=True, use_container_width=True)
+
+# ---------- PAGE 6: MODEL & VET REVIEW ----------
 else:
     st.header("📊 ML Model Insights & Vet Review")
-    t1, t2, t3 = st.tabs(["🧠 ML Model & Dataset", "🩺 Vet Case Review", "📜 Audit Log"])
+    t1, t2, t3 = st.tabs(["🧠 ML Model & Dataset", "🩺 Vet Case Review", "📜 Audit & Feedback Log"])
 
     with t1:
         stats = B.dataset_summary()
@@ -309,11 +479,12 @@ else:
     order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Unknown": 4}
     with t2:
         if not cs:
-            st.info("No cases classified in this session yet. Use **Classify Case** to test the model.")
+            st.info("No cases classified in this session yet. Use **Classify** to test the model.")
         else:
             df_cases = pd.DataFrame([
                 dict(
                     Case=x["case_id"],
+                    Pet=x.get("pet_name") or "-",
                     Animal=x["species"].title(),
                     Classification=x["level"],
                     Ambulance=f"{x['dispatch_unit']['unit_id']} ({x['dispatch_status']})" if x.get("ambulance_called") else "Not Requested",
@@ -340,6 +511,13 @@ else:
                 st.success(B.vet_review(cid, pri, notes, vet_name or "vet"))
 
     with t3:
+        if B.FEEDBACK:
+            st.subheader("User Feedback Log")
+            df_f = pd.DataFrame(B.FEEDBACK)
+            st.dataframe(df_f, hide_index=True, use_container_width=True)
+            st.download_button("Download Feedback CSV", df_f.to_csv(index=False), "vetcare_feedback.csv", "text/csv")
+
+        st.subheader("System Audit Log")
         if B.AUDIT:
             d = pd.DataFrame(B.AUDIT)
             st.dataframe(d, hide_index=True, use_container_width=True)
